@@ -1,0 +1,48 @@
+{{- /* Links are set in hugo.toml (menu.footer_*), company details in params.company */ -}}
+<footer class="site-footer bg-light">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-3 col-md-6 mb-5">
+        <div class="footer-brand">{{ site.Title }}</div>
+        <p class="mb-3">{{ site.Params.description }}</p>
+        {{ with site.Params.newsletter_url }}
+        <a href="{{ . }}" target="_blank" rel="noopener" class="btn btn-sm btn-outline-primary"
+          data-umami-event="newsletter-signup" data-umami-event-placement="footer">Get monthly updates</a>
+        {{ end }}
+      </div>
+      <div class="col-lg-3 col-md-6 col-6 mb-5">
+        <div class="footer-heading">Product</div>
+        <ul class="list-unstyled footer-list">{{ partial "footer-links.html" site.Menus.footer_product }}</ul>
+      </div>
+      <div class="col-lg-3 col-md-6 col-6 mb-5">
+        <div class="footer-heading">Project</div>
+        <ul class="list-unstyled footer-list">
+          {{ partial "footer-links.html" site.Menus.footer_project }}
+          {{ with site.Params.citation_url }}<li><a href="{{ . }}" target="_blank" rel="noopener">How to cite</a></li>{{ end }}
+        </ul>
+      </div>
+      <div class="col-lg-3 col-md-6 mb-5">
+        <div class="footer-heading">Company</div>
+        <ul class="list-unstyled footer-list">
+          <li>{{ partial "demo-button.html" (dict "placement" "footer" "class" "footer-demo-link") }}</li>
+          {{ partial "footer-links.html" site.Menus.footer_company }}
+          {{ with site.Params.contact_email }}<li><a href="mailto:{{ . }}">{{ . }}</a></li>{{ end }}
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom border-top text-center">
+      {{ with site.Params.company }}
+      <p class="mb-1">
+        Managed hosting by <a href="{{ .url }}" target="_blank" rel="noopener">{{ .name }}</a>.
+        {{ with .registration }}{{ . }}.{{ end }}
+        {{ with .address }}{{ . }}{{ end }}
+      </p>
+      {{ end }}
+      <p class="mb-0">
+        OpenCloning software is <a href="https://github.com/OpenCloning/OpenCloning/blob/master/LICENSE" target="_blank"
+          rel="noopener">MIT licensed</a>. Website content is licensed <a
+          href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>.
+      </p>
+    </div>
+  </div>
+</footer>

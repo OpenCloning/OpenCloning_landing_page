@@ -2,7 +2,7 @@
 <p>{{ .content | markdownify }}</p>
 {{ if .button.enable }}
 {{ with .button }}
-<a href="{{ .link | relURL }}" target="_blank" rel="noopener noreferrer" title="{{ .label }}" class="btn-link">{{ .label
+<a href="{{ .link | relURL }}" {{ if hasPrefix .link "http" }}target="_blank" rel="noopener noreferrer" {{ end }}title="{{ .label }}" class="btn-link">{{ .label
     }} <i class="fas fa-arrow-right"></i></a>
 {{ end }}
 {{ end }}

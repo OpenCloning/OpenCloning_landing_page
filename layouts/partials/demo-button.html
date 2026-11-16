@@ -1,0 +1,6 @@
+{{- /* "Book a demo" button. Usage: partial "demo-button.html" (dict "placement" "nav" "label" "..." "class" "...") */ -}}
+{{- $url := site.Params.booking_url -}}
+{{- $external := hasPrefix $url "http" -}}
+<a href="{{ if $external }}{{ $url }}{{ else }}{{ $url | relLangURL }}{{ end }}" {{ if $external }}target="_blank"
+  rel="noopener" {{ end }}class="{{ .class | default "btn btn-primary" }}" data-umami-event="cta-book-demo"
+  data-umami-event-placement="{{ .placement }}">{{ .label | default "Book a demo" }}</a>

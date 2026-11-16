@@ -9,9 +9,11 @@
 <!-- other javascript -->
 <script src="/js/script.js"></script>
 
-<!-- umami analytics -->
+<!-- umami analytics (only in production builds, not with hugo server) -->
+{{ if hugo.IsProduction }}
 <script async defer data-website-id="f424d176-872a-4104-ac8f-8961daa5bf17"
     src="https://analytics.umami.is/script.js"></script>
+{{ end }}
 
 <!-- base url -->
 {{ if or (eq site.BaseURL "/") (eq site.BaseURL "http://localhost:1313/") (eq site.BaseURL "http://examplesite.org/")

@@ -1,26 +1,76 @@
 {{ define "main" }}
 
-<!-- banner -->
-{{ with .Params.banner }}
-<section class="banner">
+<!-- hero -->
+{{ with .Params.hero }}
+<section class="banner hero">
     <div class="container">
-        <div class="row">
-            <div class="col-lg-10 mx-auto text-center">
-                <h1>{{ site.Title | markdownify }}</h1>
-                <p>{{ site.Params.description | markdownify }}</p>
-                {{ if .button.enable }}
-                {{ with .button }}
-                <div><a href="{{ .link | safeURL }}" title="{{ .label }}" class="btn btn-primary">{{ .label }}</a></div>
-                {{ end }}
-                {{ end }}
-
-                {{with .image}}<img src="{{ . | relURL }}" alt="" class="img-fluid mt-5" width="750px">{{end}}
+        <div class="row align-items-center">
+            <div class="col-lg-6 text-center text-lg-left mb-5 mb-lg-0">
+                <h1 class="hero-title">{{ .title | markdownify }}</h1>
+                <p class="hero-content">{{ .content | markdownify }}</p>
+                <div class="hero-buttons">
+                    {{ partial "app-button.html" (dict "placement" "hero" "class" "btn btn-light btn-hero") }}
+                    {{ with .secondary_button }}
+                    <a href="{{ .link | safeURL }}" class="btn btn-outline-light btn-hero"
+                        data-umami-event="cta-lab-database" data-umami-event-placement="hero">{{ .label }}</a>
+                    {{ end }}
+                </div>
+                {{ with .note }}<p class="hero-note">{{ . }}</p>{{ end }}
             </div>
+            {{ with .image }}
+            <div class="col-lg-6">
+                <div class="hero-image">
+                    <img src="{{ . | relURL }}" alt="{{ $.Params.hero.image_alt }}" class="img-fluid">
+                </div>
+            </div>
+            {{ end }}
         </div>
     </div>
 </section>
 {{ end }}
-<!-- /banner -->
+<!-- /hero -->
+
+<!-- proof strip -->
+{{ with .Params.proof }}
+{{ if .enable }}
+<section class="proof-strip">
+    <div class="container text-center">
+        <div class="proof-title">{{ .title }}</div>
+        <div class="d-flex flex-wrap justify-content-center align-items-center">
+            {{ range .logo_items }}
+            <a href="{{ .link | relURL }}" title="{{ .name }}" class="proof-logo">
+                <img src="{{ .image | relURL }}" alt="{{ .name }}">
+            </a>
+            {{ end }}
+        </div>
+    </div>
+</section>
+{{ end }}
+{{ end }}
+<!-- /proof strip -->
+
+<!-- problem -->
+{{ with .Params.problem }}
+{{ if .enable }}
+<section class="section problem-section">
+    <div class="container">
+        <h2 class="section-title text-center">{{ .title | markdownify }}</h2>
+        <div class="row justify-content-center">
+            {{ range .items }}
+            <div class="col-md-4 mb-4">
+                <div class="problem-card h-100">
+                    <i class="{{ .icon }} mb-3"></i>
+                    <h4 class="mb-2">{{ .name }}</h4>
+                    <p class="mb-0">{{ .content | markdownify }}</p>
+                </div>
+            </div>
+            {{ end }}
+        </div>
+    </div>
+</section>
+{{ end }}
+{{ end }}
+<!-- /problem -->
 
 <!-- feature -->
 {{ with .Params.feature }}
@@ -28,8 +78,8 @@
 <section class="feature-section section bg-primary">
     <div class="container">
         <div class="row justify-content-center">
-            <div class="text-center">
-                <h2 class="section-title">{{ .title | markdownify }}</h2>
+            <div class="col-12 text-center">
+                <h2 class="section-title text-white">{{ .title | markdownify }}</h2>
             </div>
             {{ range .feature_item }}
             {{/* When clicked, the page will scroll to the section with the same id as the feature name */}}
@@ -47,18 +97,6 @@
 {{ end }}
 {{ end }}
 <!-- /feature -->
-
-<!-- button link -->
-{{ with .Params.button_link }}
-{{ if .enable }}
-<section class="section text-center button-link-section">
-    <h2 class="section-title">{{ .title | markdownify }}</h2>
-    <a href="{{ .link | safeURL }}" title="{{ .label }}" class="btn">{{ .label }}</a>
-</section>
-{{ end }}
-{{ end }}
-<!-- /button link -->
-
 
 <!-- service -->
 {{ with .Params.service }}
@@ -96,69 +134,118 @@
 {{ end }}
 <!-- /service -->
 
-<!-- screenshot -->
-{{ with .Params.screenshot }}
+<!-- lab database -->
+{{ with .Params.lab_database }}
 {{ if .enable }}
-<section class="section pb-0">
+<section class="section lab-database-section" id="lab-database">
     <div class="container">
-        <div class="row">
-            <div class="col-lg-8 mx-auto text-center">
-                <h2 class="section-title">{{ .title | markdownify }}</h2>
+        <div class="row justify-content-center">
+            <div class="col-lg-9">
+                <div class="lab-database-card">
+                    <div class="lab-database-label">For labs, core facilities and startups</div>
+                    <h2 class="section-title mb-3">{{ .title | markdownify }}</h2>
+                    <p class="lead">{{ .content | markdownify }}</p>
+                    <ul class="lab-database-list">
+                        {{ range .items }}
+                        <li><i class="fas fa-check"></i> {{ . | markdownify }}</li>
+                        {{ end }}
+                    </ul>
+                    <div class="mt-4 mb-3">
+                        {{ partial "demo-button.html" (dict "placement" "lab-database" "class" "btn btn-primary") }}
+                    </div>
+                    {{ with .provider }}<p class="small-print mb-1">{{ . | markdownify }}</p>{{ end }}
+                    {{ with .self_hosting }}<p class="small-print mb-0">{{ . | markdownify }}</p>{{ end }}
+                </div>
             </div>
         </div>
     </div>
-    {{ with .image }} <img src="{{ . | relURL }}" alt="" class="img-fluid w-100">{{ end }}
 </section>
 {{ end }}
 {{ end }}
-<!-- /screenshot -->
+<!-- /lab database -->
 
-<!-- call to action -->
+<!-- for developers -->
+{{ with .Params.developers }}
+{{ if .enable }}
+<section class="section bg-light" id="for-developers">
+    <div class="container px-4">
+        <div class="row align-items-center">
+            <div class="col-md-6 mb-4 mb-md-0 order-2 order-md-1">
+                {{ partial "panel-display.html" . }}
+            </div>
+            <div class="col-md-6 text-center text-md-left order-1 order-md-2">
+                <h2 class="section-title">{{ .title | markdownify }}</h2>
+                <p>{{ .content | markdownify }}</p>
+                {{ with .install }}<pre class="install-command"><code>{{ . }}</code></pre>{{ end }}
+                <ul class="list-unstyled developer-links">
+                    {{ range .links }}
+                    <li><a href="{{ .link | safeURL }}" target="_blank" rel="noopener" class="btn-link">{{ .label }} <i
+                                class="fas fa-arrow-right"></i></a></li>
+                    {{ end }}
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+{{ end }}
+{{ end }}
+<!-- /for developers -->
+
+<!-- open source and sustainability -->
+{{ with .Params.sustainability }}
+{{ if .enable }}
+<section class="section">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 text-center">
+                <h2 class="section-title">{{ .title | markdownify }}</h2>
+                <p class="lead">{{ .content | markdownify }}</p>
+                <div>
+                    {{ range .links }}
+                    <a href="{{ .link | relURL }}" class="btn-link mx-3">{{ .label }} <i class="fas fa-arrow-right"></i></a>
+                    {{ end }}
+                    {{ with site.Params.citation_url }}
+                    <a href="{{ . | safeURL }}" target="_blank" rel="noopener" class="btn-link mx-3">How to cite <i
+                            class="fas fa-arrow-right"></i></a>
+                    {{ end }}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{{ end }}
+{{ end }}
+<!-- /open source and sustainability -->
+
+<!-- final call to action -->
 {{ with .Params.call_to_action }}
 {{ if .enable }}
 <section class="section bg-light call-to-action-section">
-    <div class="text-center container section shadow rounded-lg px-4 bg-white">
+    <div class="container">
         <div class="row">
-            <div class="col-lg-7 mx-auto">
-                <h2 class="section-title mb-3">{{ .title | markdownify }}</h2>
-                {{with .content }}<p class="mb-4 lead">{{ . | markdownify }}</p>{{ end }}
-            </div>
-        </div>
-
-        <div class="text-center"></div>
-        {{ range .buttons }}
-        {{ if .enable }}
-        <a href="{{ .link | relURL }}" target="_blank" title="{{ .label }}" class="btn btn-primary m-2"
-            style="font-size: 1.5em;"> {{ .label
-            }}</a>
-        {{ end }}
-        {{ end }}
-        {{ with $.Params.logo }}
-        {{ if .enable }}
-
-        <div class="logo-container mt-4 justify-content-center align-items-center text-center">
-            <h3 class="section-title mb-3 mt-3">{{ .title | markdownify }}</h3>
-            <div class="row justify-content-center">
-                {{ range .logo_items }}
-                <div class="col-lg-2 col-md-3 col-sm-4 col-6 logo-item mb-4 align-items-center justify-content-center">
-                    <a href="{{ .link | relURL }}" title="{{ .image }}"
-                        class="d-flex align-items-center justify-content-center h-100">
-                        <img src="{{ .image | relURL }}" alt="" class="img-fluid">
-                    </a>
+            {{ with .free }}
+            <div class="col-md-6 mb-4 mb-md-0">
+                <div class="cta-card text-center h-100">
+                    <h3 class="mb-2">{{ .title }}</h3>
+                    <p class="mb-4">{{ .content }}</p>
+                    {{ partial "app-button.html" (dict "placement" "final-cta" "label" "Open the app" "class" "btn btn-primary") }}
                 </div>
-                {{ end }}
             </div>
+            {{ end }}
+            {{ with .paid }}
+            <div class="col-md-6">
+                <div class="cta-card text-center h-100">
+                    <h3 class="mb-2">{{ .title }}</h3>
+                    <p class="mb-4">{{ .content }}</p>
+                    {{ partial "demo-button.html" (dict "placement" "final-cta" "label" .label "class" "btn btn-primary") }}
+                </div>
+            </div>
+            {{ end }}
         </div>
-        {{ end }}
-        {{ end }}
-
-    </div>
     </div>
 </section>
 {{ end }}
 {{ end }}
-<!-- /call to action -->
-
-
+<!-- /final call to action -->
 
 {{ end }}

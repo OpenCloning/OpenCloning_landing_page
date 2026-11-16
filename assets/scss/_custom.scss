@@ -70,3 +70,224 @@ ul {
     margin-bottom: 10px;
     margin-top: 10px;
 }
+
+// ---------- Navigation: "Book a demo" button ----------
+a.nav-demo-button {
+    background-color: $white;
+    border-color: $white;
+    color: $primary-color;
+    font-weight: 700;
+    white-space: nowrap;
+    margin: 10px 100px 10px 0; // leave room for the GitHub corner
+
+    &:hover,
+    &:focus {
+        background-color: mix($white, $primary-color, 85%);
+        border-color: mix($white, $primary-color, 85%);
+        color: $primary-color;
+    }
+
+    @media (max-width: 991px) {
+        margin: 0 0 20px 0;
+    }
+}
+
+.navigation .dropdown-menu {
+    font-size: 0.8em;
+}
+
+// ---------- Hero ----------
+.banner.hero .container {
+    padding-top: 40px;
+    padding-bottom: 60px;
+}
+
+.hero-title {
+    color: $white;
+    font-size: 2.6em;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero-content {
+    font-size: 1.2em;
+    margin-bottom: 30px;
+}
+
+.hero-buttons .btn-hero {
+    margin: 0 10px 10px 0;
+    font-size: 1.1em;
+}
+
+.btn-light {
+    color: $primary-color;
+    font-weight: 700;
+}
+
+.banner .hero-note {
+    font-size: 0.95em;
+    opacity: 0.85;
+    margin-top: 10px;
+}
+
+.hero-image {
+    background: $white;
+    border-radius: 10px;
+    padding: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    max-height: 480px;
+    overflow: hidden;
+    text-align: center;
+
+    img {
+        max-height: 460px;
+    }
+}
+
+// ---------- Proof strip ----------
+.proof-strip {
+    padding: 30px 0;
+    border-bottom: 1px solid $border-color;
+}
+
+.proof-title {
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-size: 0.85em;
+    color: $text-color;
+    margin-bottom: 10px;
+}
+
+.proof-logo {
+    margin: 0 25px;
+    opacity: 0.7;
+    transition: opacity 0.3s ease;
+
+    &:hover {
+        opacity: 1;
+    }
+
+    img {
+        max-height: 50px;
+    }
+}
+
+// ---------- Problem ----------
+.problem-card {
+    border: 1px solid $border-color;
+    border-radius: 10px;
+    padding: 25px;
+
+    i {
+        font-size: 28px;
+        color: $primary-color;
+    }
+}
+
+// ---------- Lab database ----------
+.lab-database-card {
+    border: 2px solid $primary-color;
+    border-radius: 10px;
+    padding: 40px;
+
+    @media (max-width: 575px) {
+        padding: 20px;
+    }
+}
+
+.lab-database-label {
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-size: 0.85em;
+    font-weight: 700;
+    color: $primary-color;
+    margin-bottom: 10px;
+}
+
+ul.lab-database-list {
+    list-style: none;
+    padding-left: 0;
+
+    li {
+        margin-bottom: 10px;
+        padding-left: 30px;
+        position: relative;
+
+        p {
+            display: inline;
+        }
+    }
+
+    i {
+        position: absolute;
+        left: 0;
+        top: 5px;
+        color: $primary-color;
+    }
+}
+
+.small-print {
+    font-size: 0.9em;
+}
+
+// ---------- For developers ----------
+pre.install-command {
+    display: inline-block;
+    padding: 10px 20px;
+    background: $white;
+    border: 1px solid $border-color;
+    border-radius: 5px;
+}
+
+ul.developer-links li {
+    margin-bottom: 8px;
+}
+
+// ---------- Final call to action ----------
+.cta-card {
+    background: $white;
+    border-radius: 10px;
+    padding: 40px 30px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+}
+
+// ---------- Footer ----------
+.site-footer {
+    padding-top: 60px;
+    border-top: 1px solid $border-color;
+
+    .footer-brand {
+        font-size: 1.4em;
+        font-weight: 700;
+        color: $primary-color;
+        margin-bottom: 10px;
+    }
+
+    .footer-heading {
+        font-weight: 700;
+        color: $text-color-dark;
+        margin-bottom: 10px;
+    }
+
+    .footer-list a {
+        margin: 0;
+    }
+
+    .footer-bottom {
+        padding: 20px 0;
+        font-size: 0.9em;
+    }
+}
+
+// Keep button labels as written ("Open the app — free", not "Open The App — Free")
+.btn {
+    text-transform: none;
+}
+
+.navigation .nav-link {
+    white-space: nowrap;
+}
+
+.banner .btn-outline-light {
+    border: 2px solid $white;
+}

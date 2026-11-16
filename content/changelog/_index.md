@@ -1,6 +1,6 @@
 # Changelog
 
-Main user-facing changes are listed here. For a full list of changes, see the GitHub release notes of the [frontend](https://github.com/manulera/OpenCloning_frontend/blob/master/apps/opencloning/CHANGELOG.md) and [backend](https://github.com/manulera/OpenCloning_backend/releases) repositories.
+Main user-facing changes are listed here. For a full list of changes, see the [release notes on GitHub](https://github.com/OpenCloning/OpenCloning/releases).
 
 ## Using digestion fragments or oligonucleotid hybridization products in Golden Gate assembly
 

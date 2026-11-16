@@ -57,13 +57,9 @@
         {{ end }}
       </ul>
 
-      {{ if site.Params.navigation_button.enable }}
-      {{ with site.Params.navigation_button }}
-      <a href="{{ .link | relLangURL }}" title="{{ .label }}" class="btn btn-sm btn-primary ml-3">{{ .label }}</a>
-      {{ end }}
-      {{ end }}
+      {{ partial "demo-button.html" (dict "placement" "nav" "class" "btn btn-sm btn-primary nav-demo-button") }}
     </div>
-    <a class="github-corner" href="https://github.com/manulera/OpenCloning" aria-label="View source on GitHub"
+    <a class="github-corner" href="https://github.com/OpenCloning/OpenCloning" aria-label="View source on GitHub"
       target="_blank">
       <svg id="github-corner-svg" xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 250 250"
         fill="#1976d2">

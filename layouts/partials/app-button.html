@@ -1,0 +1,4 @@
+{{- /* "Open the app" button. Usage: partial "app-button.html" (dict "placement" "hero" "label" "..." "class" "...") */ -}}
+<a href="{{ partial "app-url.html" .placement }}" target="_blank" rel="noopener"
+  class="{{ .class | default "btn btn-primary" }}" data-umami-event="cta-open-app"
+  data-umami-event-placement="{{ .placement }}">{{ .label | default "Open the app — free" }}</a>

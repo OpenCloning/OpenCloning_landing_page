@@ -14,57 +14,133 @@ unsafe = true
 theme = "bigspring-light"
 
 [menu]
+#################### Main navigation ####################
+# The "Book a demo" button on the right is not a menu item, see params.booking_url
 [[menu.main]]
-identifier = "Home"
-name = "Home"
-title = "Home"
-url = "/"
+identifier = "getting-started"
+name = "Getting started"
+url = "getting-started/"
 weight = 1
 
 [[menu.main]]
-identifier = "Getting Started"
-name = "Getting Started"
-title = "Getting Started"
-url = "getting-started/"
+identifier = "lab-database"
+name = "Lab database"
+url = "/#lab-database"
 weight = 2
 
 [[menu.main]]
-identifier = "People"
-name = "People"
-title = "People"
-url = "people/"
+identifier = "docs"
+name = "Docs"
+url = "https://docs.opencloning.org"
 weight = 3
 
 [[menu.main]]
-identifier = "Success stories"
+identifier = "success-stories"
 name = "Success stories"
-title = "Success stories"
 url = "success-stories/"
 weight = 4
 
 [[menu.main]]
-identifier = "Contact"
-name = "Contact"
-title = "Contact"
-url = "contact/"
+identifier = "about"
+name = "About"
+url = "#"
 weight = 5
 
 [[menu.main]]
-identifier = "Changelog"
+parent = "about"
+name = "People"
+url = "people/"
+weight = 1
+
+[[menu.main]]
+parent = "about"
 name = "Changelog"
-title = "Changelog"
 url = "changelog/"
-weight = 6
+weight = 2
+
+[[menu.main]]
+parent = "about"
+name = "Contact"
+url = "contact/"
+weight = 3
+
+#################### Footer ####################
+[[menu.footer_product]]
+name = "Open the app"
+url = "https://app.opencloning.org/?utm_source=opencloning.org&utm_medium=website&utm_content=footer"
+weight = 1
+[[menu.footer_product]]
+name = "Lab database"
+url = "/#lab-database"
+weight = 2
+[[menu.footer_product]]
+name = "Getting started"
+url = "getting-started/"
+weight = 3
+[[menu.footer_product]]
+name = "Documentation"
+url = "https://docs.opencloning.org"
+weight = 4
+[[menu.footer_product]]
+name = "Self-hosting guide"
+url = "https://docs.opencloning.org/running_your_own_instance/"
+weight = 5
+
+[[menu.footer_project]]
+name = "GitHub"
+url = "https://github.com/OpenCloning/OpenCloning"
+weight = 1
+[[menu.footer_project]]
+name = "Success stories"
+url = "success-stories/"
+weight = 2
+[[menu.footer_project]]
+name = "People"
+url = "people/"
+weight = 3
+[[menu.footer_project]]
+name = "Changelog"
+url = "changelog/"
+weight = 4
+
+# "Book a demo" is added by the footer template from params.booking_url
+[[menu.footer_company]]
+name = "Contact"
+url = "contact/"
+weight = 2
+[[menu.footer_company]]
+name = "Privacy"
+url = "privacy/"
+weight = 3
 
 #################### default parameters ################################
 [params]
 # logo = "images/logo.png"
 # logo_width = "200px"
 # OpenGraph / Twitter Card metadata
-description = "An Open-Source web application for DNA engineering"
+description = "Free, open-source software to design DNA constructs and keep a record of exactly how each one was made."
 author = "Manuel Lera-Ramirez"
 favicon = "images/web/favicon.ico"
 # image = "images/logo.png" # this image will be used as fallback if a page has no image of its own
+
+# Free lane: the app. UTM tags are added per placement (see layouts/partials/app-url.html)
+app_url = "https://app.opencloning.org/"
+
+# Paid lane: where every "Book a demo" button goes (nav, homepage, contact page, footer).
+# Swap for the booking page (e.g. a Cal.com / Calendly link) once it exists.
+booking_url = "contact/#book-a-demo"
+
+contact_email = "manuel.lera-ramirez@ucl.ac.uk"
+newsletter_url = "https://eepurl.com/h9-n71"
+# Leave empty to hide the "How to cite" links (e.g. set to the paper DOI)
+citation_url = ""
+
+[params.company]
+name = "LabLore Ltd"
+url = "https://lablore.bio"
+# Shown in the footer when filled in, e.g. "Registered in England and Wales, company no. 12345678"
+registration = ""
+address = ""
 
 [params.variables]
 # Blue combination
@@ -107,11 +183,12 @@ link = "plugins/slick/slick.css"
 [[params.plugins.css]]
 link = "plugins/slick/slick-theme.css"
 [[params.plugins.css]]
-link = "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/fontawesome.min.css"
+# Font Awesome 6.7.2, self-hosted (fonts in static/webfonts/, only woff2 included)
+link = "plugins/fontawesome/fontawesome.min.css"
 [[params.plugins.css]]
-link = "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/brands.min.css"
+link = "plugins/fontawesome/brands.min.css"
 [[params.plugins.css]]
-link = "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/solid.min.css"
+link = "plugins/fontawesome/solid.min.css"
 
 
 # JS Plugins

@@ -1,0 +1,2 @@
+{{- /* Link to the free app with UTM tags. Usage: partial "app-url.html" "hero" (the placement) */ -}}
+{{- return printf "%s?utm_source=opencloning.org&utm_medium=website&utm_content=%s" site.Params.app_url . -}}

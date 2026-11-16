@@ -1,0 +1,6 @@
+{{- /* List items for a footer menu. Usage: partial "footer-links.html" site.Menus.footer_product */ -}}
+{{ range . }}
+{{ $external := hasPrefix .URL "http" }}
+<li><a href="{{ if $external }}{{ .URL }}{{ else }}{{ .URL | relLangURL }}{{ end }}" {{ if $external }}target="_blank"
+    rel="noopener" {{ end }}>{{ .Name }}</a></li>
+{{ end }}
