@@ -152,21 +152,20 @@
   <div class="container">
     {{ partial "landing/section-header.html" . }}
     <div class="row{{ if .media }} align-items-center{{ end }}">
-      {{ if .media }}
-      <div class="col-lg-6">
-        <div class="row">
-          {{ range .items }}
-          <div class="col-sm-6 mb-4">{{ partial "landing/card.html" . }}</div>
+      <div class="{{ if .media }}col-lg-5{{ else }}col-12{{ end }}">
+        <ul class="landing-points{{ if not .media }} is-row{{ end }}">
+          {{ range .points }}
+          <li>
+            <i class="{{ .icon }} fa-fw" aria-hidden="true"></i>
+            <div><strong>{{ .title }}</strong> {{ .content | markdownify }}</div>
+          </li>
           {{ end }}
-        </div>
+        </ul>
       </div>
-      <div class="col-lg-6 mb-4">
-        <div class="landing-media-frame">{{ partial "landing/media.html" (dict "src" .media "alt" .media_alt) }}</div>
+      {{ with .media }}
+      <div class="col-lg-7 mb-4">
+        <div class="landing-media-frame">{{ partial "landing/media.html" (dict "src" . "alt" $.Params.opencloningdb.media_alt) }}</div>
       </div>
-      {{ else }}
-      {{ range .items }}
-      <div class="col-lg-3 col-md-6 mb-4">{{ partial "landing/card.html" . }}</div>
-      {{ end }}
       {{ end }}
     </div>
     {{ partial "landing/buttons.html" (dict "buttons" .buttons) }}

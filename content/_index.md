@@ -103,34 +103,30 @@ how_it_fits:
       - name: "AI-ready datasets"
 
 ####################### OpenCloningDB #########################
+# A title, one sentence, three short points and one button. The points are in a row,
+# or stacked next to `media` when there is one.
 opencloningdb:
   enable: true
-  title: "OpenCloningDB: a system of record for your team"
-  # TODO: link "run it yourself" to the OpenCloningDB deployment docs once they exist.
-  content: "The same tools with a database behind them. Everything your team designs and builds is kept there with the record of how it was made, so the whole collection is traceable and not just each design on its own. Open source like the rest: run it yourself, or [have us host it](#ways-to-use-db)."
-  items:
-    - title: "Everything in one place"
-      content: "The sequences, primers, constructs and strains your team has made, shared and searchable, instead of files spread across people's drives."
-    - title: "Provenance, kept for you"
-      content: "Each entry is created by a recorded step on its inputs, so the chain of how things were made builds up across the whole collection, not just inside one design."
-    - title: "Ask questions of the collection"
-      content: "Find everything derived from a plasmid, everything made with a given primer, or how a strain came to be, without asking whoever made it."
-    - title: "Data where it belongs"
-      content: "Sequencing results attached to the construct or strain they validate, so the record and the evidence stay together."
+  title: "OpenCloningDB: your whole collection, connected"
+  content: "Use the same provenance model to manage your team's sequences, primers and strains. Each one is stored with the step that made it, so everything in the collection is connected."
+  points:
+    - icon: "fa-solid fa-diagram-project"
+      title: "Trace anything."
+      content: "Follow a strain back to the plasmids and primers it came from, or find everything made from a plasmid."
+    - icon: "fa-solid fa-database"
+      title: "One shared collection."
+      content: "Searchable by the whole team, instead of files spread across people's drives."
+    - icon: "fa-solid fa-file-waveform"
+      title: "Evidence attached."
+      content: "Sequencing results kept with the construct or strain they validate."
   # TODO: screenshot or short video (.mp4/.webm) of OpenCloningDB: the collection, and one
-  # construct with its full history. While empty, the four cards take the full width.
+  # construct with its full history.
   media: ""
   media_alt: "OpenCloningDB"
   buttons:
     - label: "Get OpenCloningDB for your team"
       link: "#ways-to-use-db"
       style: primary
-    - label: "Try the demo"
-      link: "" # TODO: demo video, until the public test instance exists
-      style: secondary
-    - label: "Book a 20-minute demo"
-      link: "" # TODO: booking link
-      style: link
 
 ####################### Ways to use OpenCloning #########################
 # One panel per product, each with its options as compact rows.

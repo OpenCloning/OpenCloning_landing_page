@@ -274,6 +274,47 @@ $landing-muted: #5b6472;
     border: 2px solid $primary-color;
   }
 
+  // opencloningdb: short points with icons ----------------------------------
+  .landing-points {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 20px;
+    display: grid;
+    gap: 18px;
+
+    &.is-row {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+
+      @include desktop {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+    }
+
+    li {
+      display: flex;
+      gap: 14px;
+      font-size: 15px;
+      line-height: 1.55;
+    }
+
+    i {
+      font-size: 20px;
+      color: $primary-color;
+      margin-top: 2px;
+    }
+
+    strong {
+      color: $text-color-dark;
+    }
+
+    p {
+      display: inline;
+      margin: 0;
+    }
+  }
+
   // ways to use: one panel per product, options as rows -----------------------
   .landing-product {
     background: $white;
