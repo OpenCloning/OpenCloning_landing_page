@@ -1,0 +1,59 @@
+{
+  "name": "OpenCloning landing page",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": "..",
+    "args": {
+      "TZ": "Europe/London",
+      "CLAUDE_CODE_VERSION": "stable"
+    }
+  },
+  // Needed by init-firewall.sh, which is not run by default (see README.md)
+  "runArgs": [
+    "--cap-add=NET_ADMIN",
+    "--cap-add=NET_RAW"
+  ],
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind,consistency=cached",
+  "workspaceFolder": "/workspace",
+  "mounts": [
+    // The container can't change git history, config or hooks
+    "source=${localWorkspaceFolder}/.git,target=/workspace/.git,type=bind,readonly",
+    "source=landing-page-bashhistory-${devcontainerId},target=/commandhistory,type=volume",
+    "source=landing-page-claude-config-${devcontainerId},target=/home/dev/.claude,type=volume"
+  ],
+  "containerEnv": {
+    "CLAUDE_CONFIG_DIR": "/home/dev/.claude",
+    "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
+    "DISABLE_AUTOUPDATER": "1"
+  },
+  "forwardPorts": [
+    1313
+  ],
+  "portsAttributes": {
+    "1313": {
+      "label": "hugo server"
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "anthropic.claude-code",
+        "timonwong.shellcheck",
+        "budparr.language-hugo-vscode",
+        "ms-python.python"
+      ],
+      "settings": {
+        "python.defaultInterpreterPath": "/usr/local/bin/python",
+        "terminal.integrated.defaultProfile.linux": "bash"
+      }
+    }
+  },
+  "remoteUser": "dev",
+  "remoteEnv": {
+    "SSH_AUTH_SOCK": ""
+  },
+  // To turn the firewall on, add:
+  // "postStartCommand": "sudo /usr/local/bin/init-firewall.sh && /usr/local/bin/check-isolation.sh",
+  // "waitFor": "postStartCommand",
+  "postAttachCommand": "/usr/local/bin/check-isolation.sh"
+}
