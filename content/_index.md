@@ -12,7 +12,7 @@
 ####################### Hero #########################
 hero:
   title: "OpenCloning"
-  content: "Open-source software for cloning and genome engineering: plan one construct in a few clicks, or automate and capture how your team builds hundreds. Work in the browser, from Python, or through an AI assistant. The workflow is captured end to end, from the design decisions through to the sequencing data that validates the result."
+  content: "Open-source software for cloning and genome engineering: plan one construct in a few clicks, or automate and capture how your team builds hundreds."
   buttons:
     - label: "Try it in your browser"
       link: "https://app.opencloning.org"
@@ -36,16 +36,45 @@ used_at:
     #   image: "images/logos/organisation.png"
     #   link: "https://..."
 
+####################### Interfaces (browser / Python / AI) #########################
+# A box with one panel per item; the hovered (or keyboard-focused) panel expands.
+# The first item is expanded by default. Each panel shows, in order of preference:
+# `media` (image, or .mp4/.webm video), else `code` (a code file in the content folder),
+# else just the icon. `focus` is the part of the image kept when it is cropped
+# (CSS object-position, e.g. "top left", "center", "30% 0%").
+interfaces:
+  enable: true
+  title: "Use it the way you work"
+  content: "The same cloning operations in the browser, from Python, or through an AI assistant. Whichever you use, the result is the same record."
+  items:
+    - title: "Browser"
+      icon: "fa-solid fa-window-maximize"
+      content: "Design visually in the web app. No installation, no account."
+      media: "images/cloning_strategy.png"
+      focus: "top left"
+      link: "https://app.opencloning.org"
+    - title: "Python"
+      icon: "fa-brands fa-python"
+      content: "Automate cloning strategies with Python, in scripts or notebooks."
+      media: "" # TODO: screenshot of a notebook. While empty, the code below is shown.
+      code: "opencloning_script2.py"
+      link: "/automation"
+    - title: "AI assistant"
+      icon: "fa-solid fa-wand-magic-sparkles"
+      content: "Describe the cloning you want; the assistant builds the strategy with OpenCloning's operations."
+      # Mock-up, not a real screenshot: static/images/mcp_chat.svg. Replace with a real one when there is one.
+      media: "images/mcp_chat.svg"
+      focus: "top center"
+      link: "https://mcp.opencloning.org"
+
 ####################### Worked example #########################
 example:
   enable: true
   title: "What a complete record looks like"
-  content: 'All the <span class="key k-seq">sequences</span>, <span class="key k-primer">primers</span>, <span class="key k-strain">strains</span> and <span class="key k-data">sequencing data</span> involved in making one strain, mapping the design and the build end to end. Where each starting sequence came from is part of the record: the Addgene number, the genome and chromosome accession IDs, and the coordinates.'
+  content: 'OpenCloning records the provenance of all the <span class="key k-seq">sequences</span>, <span class="key k-primer">primers</span> and <span class="key k-strain">strains</span> involved in a design, and allows you to link <span class="key k-data">sequencing data</span> for validation.'
   # The diagram itself is in layouts/partials/landing/strategy-diagram.html
-  buttons:
-    - label: "See a live example"
-      link: "https://app.opencloning.org/?source=example&example=homologous_recombination.json"
-      style: secondary
+  # Shown as a button next to the intro text
+  live_link: "https://app.opencloning.org/?source=example&example=homologous_recombination.json"
 
 ####################### How it fits together #########################
 how_it_fits:
@@ -72,25 +101,6 @@ how_it_fits:
       - name: "ELN / LIMS integrations"
       - name: "File export"
       - name: "AI-ready datasets"
-
-####################### Design cloning strategies #########################
-features:
-  enable: true
-  title: "Design cloning strategies"
-  content: "Free and open source. Try the [public instance](https://app.opencloning.org) in your browser, no account needed, or [run your own locally](https://docs.opencloning.org/running_your_own_instance/)."
-  items:
-    - title: "Import sequences"
-      content: "From your files, NCBI, Addgene, SnapGene and iGEM. Each one keeps the accession or catalogue number it came in with."
-    - title: "Assembly and cloning"
-      content: "Restriction and ligation, PCR, overlap extension PCR, Gibson, In-Fusion, Golden Gate, Gateway, in vivo assembly and oligo hybridisation, simulated on the real sequences."
-    - title: "Genome engineering"
-      content: "Homologous recombination, CRISPR HDR, Cre-lox and phage recombinases. The edited locus is a sequence in its own right, so the record does not stop at the plasmid."
-    - title: "Primer design"
-      content: "Primers for PCR, Gibson and homology arms, with melting temperatures and dimer checks, saved with the strategy that uses them."
-  buttons:
-    - label: "Try it in your browser"
-      link: "https://app.opencloning.org"
-      style: primary
 
 ####################### OpenCloningDB #########################
 opencloningdb:
@@ -178,12 +188,12 @@ integrate:
   content: "The same cloning operations are available from code, from AI assistants and from other lab software. Everything is MIT-licensed and documented."
   items:
     - title: "Python"
-      content: "Script cloning strategies with pydna and the OpenCloning backend, in scripts or notebooks, and open the result in the web app."
+      content: "Automate cloning strategies with Python, in scripts or notebooks, and open the result in the web app."
       # Path of a code file, relative to the content folder
       code: "opencloning_script1.py"
       buttons:
-        - label: "Get started with scripting"
-          link: "https://github.com/manulera/OpenCloning_backend/?tab=readme-ov-file#scripting-with-pydna"
+        - label: "Automate with Python"
+          link: "/automation"
           style: link
     - tag: "New"
       title: "AI assistants (MCP server)"
@@ -192,7 +202,7 @@ integrate:
       media: ""
       buttons:
         - label: "Set up the MCP server"
-          link: "" # TODO: MCP server setup docs
+          link: "https://mcp.opencloning.org"
           style: link
     - title: "eLabFTW"
       content: "OpenCloning is integrated into eLabFTW, the open-source electronic lab notebook. Cloning strategies designed in OpenCloning are saved to notebook entries, with the resulting sequences linked to the resources they were made from."

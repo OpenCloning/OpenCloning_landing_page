@@ -47,16 +47,63 @@
 {{ end }}
 <!-- /used at -->
 
+<!-- interfaces -->
+{{ with .Params.interfaces }}
+{{ if .enable }}
+<section class="landing-section" id="interfaces">
+  <div class="container">
+    {{ partial "landing/section-header.html" . }}
+    <div class="landing-panels">
+      {{ range $i, $p := .items }}
+      {{ $class := printf "landing-panel%s" (cond (eq $i 0) " is-default" "") }}
+      {{ if .link }}
+      <a class="{{ $class }}" href="{{ .link | safeURL }}"{{ if hasPrefix .link "http" }} target="_blank" rel="noopener"{{ end }}>
+      {{ else }}
+      <div class="{{ $class }}" tabindex="0">
+      {{ end }}
+        <div class="panel-view" style="--focus: {{ .focus | default "top left" | safeCSS }}">
+          {{ if .media }}
+          {{ partial "landing/media.html" (dict "src" .media "alt" (printf "OpenCloning: %s" .title)) }}
+          {{ else if .code }}
+          {{ $lang := index (dict ".py" "python" ".json" "json") (path.Ext .code) | default "" }}
+          <pre class="language-{{ $lang }}"><code class="language-{{ $lang }}">{{ readFile .code }}</code></pre>
+          {{ else }}
+          <div class="panel-icon"><i class="{{ .icon }}" aria-hidden="true"></i></div>
+          {{ end }}
+        </div>
+        <div class="panel-label">
+          <i class="{{ .icon }} fa-fw" aria-hidden="true"></i>
+          <div>
+            <span class="panel-title">{{ .title }}</span>
+            {{ with .content }}<span class="panel-caption">{{ . | markdownify }}</span>{{ end }}
+          </div>
+        </div>
+      {{ if .link }}</a>{{ else }}</div>{{ end }}
+      {{ end }}
+    </div>
+  </div>
+</section>
+{{ end }}
+{{ end }}
+<!-- /interfaces -->
+
 <!-- worked example -->
 {{ with .Params.example }}
 {{ if .enable }}
 <section class="landing-section" id="example">
   <div class="container">
-    {{ partial "landing/section-header.html" . }}
+    <div class="landing-example-header">
+      <div>
+        <h2>{{ .title | markdownify }}</h2>
+        <p class="landing-sub">{{ .content | markdownify }}</p>
+      </div>
+      {{ with .live_link }}
+      <a href="{{ . | safeURL }}" class="btn btn-outline-primary" target="_blank" rel="noopener">See a live example</a>
+      {{ end }}
+    </div>
     <div class="landing-diagram">
       {{ partial "landing/strategy-diagram.html" . }}
     </div>
-    {{ partial "landing/buttons.html" (dict "buttons" .buttons) }}
   </div>
 </section>
 {{ end }}
@@ -97,24 +144,6 @@
 {{ end }}
 {{ end }}
 <!-- /how it fits together -->
-
-<!-- design cloning strategies -->
-{{ with .Params.features }}
-{{ if .enable }}
-<section class="landing-section bg-light" id="features">
-  <div class="container">
-    {{ partial "landing/section-header.html" . }}
-    <div class="row">
-      {{ range .items }}
-      <div class="col-lg-3 col-md-6 mb-4">{{ partial "landing/card.html" . }}</div>
-      {{ end }}
-    </div>
-    {{ partial "landing/buttons.html" (dict "buttons" .buttons) }}
-  </div>
-</section>
-{{ end }}
-{{ end }}
-<!-- /design cloning strategies -->
 
 <!-- opencloningdb -->
 {{ with .Params.opencloningdb }}

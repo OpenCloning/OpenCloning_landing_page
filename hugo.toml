@@ -31,24 +31,29 @@ url = "/#integrate"
 weight = 3
 
 [[menu.main]]
+name = "Automation"
+url = "automation/"
+weight = 4
+
+[[menu.main]]
 name = "Getting Started"
 url = "getting-started/"
-weight = 4
+weight = 5
 
 [[menu.main]]
 name = "People"
 url = "people/"
-weight = 5
+weight = 6
 
 [[menu.main]]
 name = "Changelog"
 url = "changelog/"
-weight = 6
+weight = 7
 
 [[menu.main]]
 name = "Contact"
 url = "contact/"
-weight = 7
+weight = 8
 
 # Footer links (layouts/partials/footer.html)
 [[menu.footer]]

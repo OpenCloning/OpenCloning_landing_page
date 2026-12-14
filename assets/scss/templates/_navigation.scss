@@ -2,7 +2,7 @@
   background-color: $primary-color !important;
   font-size: 1.2em;
 
-  @media (max-width: 1399px) {
+  @media (max-width: 1599px) {
     font-size: 1em;
   }
 }
@@ -45,7 +45,7 @@ ul.navbar-nav {
   // keep the links clear of the GitHub corner (#github-corner-svg)
   padding-right: 100px;
 
-  @media (max-width: 1399px) {
+  @media (max-width: 1599px) {
     padding-right: 0;
   }
 }
@@ -58,14 +58,14 @@ ul.navbar-nav {
   }
 }
 
-.navbar-expand-lg .navbar-nav .nav-link {
+.navbar-expand-xl .navbar-nav .nav-link {
   padding: 20px 14px;
 
-  @include desktop-lg {
+  @media (max-width: 1599px) {
     padding: 20px 8px;
   }
 
-  @include desktop {
+  @media (max-width: 1199px) {
     padding: 10px;
   }
 }
