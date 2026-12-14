@@ -1,0 +1,404 @@
+// Home page (layouts/index.html). Everything is scoped under .landing,
+// and builds on the theme variables and Bootstrap grid / cards.
+
+$landing-line: #d9dee5;
+$landing-muted: #5b6472;
+
+.landing {
+
+  // sections ---------------------------------------------------------------
+  .landing-section {
+    padding: 64px 0;
+    border-top: 1px solid $border-color;
+
+    @include tablet {
+      padding: 48px 0;
+    }
+
+    h2 {
+      margin-bottom: 12px;
+    }
+  }
+
+  .landing-sub {
+    color: $text-color;
+    font-size: 17px;
+    max-width: 760px;
+    margin-bottom: 28px;
+
+    a {
+      color: $primary-color;
+    }
+  }
+
+  // buttons ----------------------------------------------------------------
+  .btn {
+    text-transform: none;
+  }
+
+  .btn-outline-primary {
+    color: $primary-color;
+  }
+
+  .btn-link {
+    font-weight: 600;
+  }
+
+  .landing-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 20px;
+    margin-top: 8px;
+  }
+
+  // hero -------------------------------------------------------------------
+  .landing-hero {
+    background-color: $primary-color;
+    color: $white;
+    padding: 40px 0 72px;
+
+    h1 {
+      color: $white;
+      margin-bottom: 20px;
+    }
+
+    .lead {
+      color: rgba($white, .92);
+      font-size: 1.2rem;
+      font-weight: 400;
+      line-height: 1.65;
+      margin-bottom: 28px;
+    }
+
+    .landing-buttons {
+      gap: 16px 24px;
+    }
+
+    // inverted buttons on the blue background
+    .btn-primary,
+    .btn-primary:hover,
+    .btn-primary:active,
+    .btn-primary:focus {
+      background-color: $white !important;
+      color: $primary-color;
+    }
+
+    .btn-outline-primary {
+      color: $white;
+
+      &::before {
+        border-color: $white;
+      }
+
+      &:hover,
+      &:active,
+      &:focus {
+        color: $white;
+      }
+    }
+  }
+
+  .landing-hero-note {
+    color: rgba($white, .8);
+    font-size: 15px;
+    margin: 16px 0 0;
+  }
+
+  // Screenshot in a frame, cut off with a fade at the bottom
+  .landing-hero-media {
+    position: relative;
+    max-height: 460px;
+    overflow: hidden;
+    background: $white;
+    border-radius: 10px;
+    padding: 12px;
+    box-shadow: 0 1rem 2.5rem rgba(0, 0, 0, .25);
+
+    img,
+    video {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 90px;
+      background: linear-gradient(rgba($white, 0), $white);
+    }
+  }
+
+  .landing-media-frame {
+    border: 1px solid $landing-line;
+    border-radius: 10px;
+    overflow: hidden;
+    background: $white;
+
+    img,
+    video {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+  }
+
+  // cards ------------------------------------------------------------------
+  .landing-card {
+    border: 1px solid $landing-line;
+    border-radius: 10px;
+
+    .card-body {
+      padding: 22px;
+    }
+
+    h3 {
+      font-size: 20px;
+      color: $text-color-dark;
+      margin-bottom: 8px;
+    }
+
+    p {
+      font-size: 15px;
+      margin-bottom: 14px;
+    }
+
+    pre {
+      font-size: 12.5px;
+      border-radius: 6px;
+      margin: 0 0 16px;
+      max-height: 340px;
+    }
+
+    .btn {
+      white-space: normal;
+      padding: 10px 22px;
+    }
+  }
+
+  .landing-card-highlight {
+    border: 2px solid $primary-color;
+  }
+
+  .landing-tag {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: $landing-muted;
+    margin-bottom: 6px;
+  }
+
+  .landing-card-logo {
+    max-height: 48px;
+    max-width: 160px;
+    margin-bottom: 16px;
+  }
+
+  .landing-card-media {
+    margin-bottom: 16px;
+
+    img,
+    video {
+      display: block;
+      width: 100%;
+      border-radius: 6px;
+      border: 1px solid $landing-line;
+    }
+  }
+
+  // used at ----------------------------------------------------------------
+  .landing-logos {
+    padding: 32px 0;
+  }
+
+  .landing-logo-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 40px;
+  }
+
+  .landing-logo {
+    color: $text-color-dark;
+    font-weight: 600;
+
+    img {
+      max-height: 48px;
+      max-width: 160px;
+    }
+  }
+
+  // legend keys in the worked example intro --------------------------------
+  .key {
+    font-weight: 600;
+    white-space: nowrap;
+
+    &::before {
+      content: "";
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      margin-right: 6px;
+      background: currentColor;
+    }
+  }
+
+  .k-seq { color: $primary-color; }
+  .k-primer { color: #0a7f66; }
+  .k-strain { color: #a9640a; }
+  .k-data { color: #7544c7; }
+
+  // worked example diagram -------------------------------------------------
+  .landing-diagram {
+    overflow-x: auto;
+    margin-bottom: 24px;
+
+    svg {
+      display: block;
+      width: 100%;
+      min-width: 880px;
+      height: auto;
+    }
+
+    text { font-family: inherit; }
+    .nt { font-size: 12.5px; font-weight: 600; fill: $text-color-dark; }
+    .ns { font-size: 11px; fill: $landing-muted; }
+    .nf { font-size: 11.5px; font-weight: 600; fill: $text-color-dark; }
+    .el { font-size: 10.5px; fill: $landing-muted; }
+    .bl { font-size: 10.5px; fill: $landing-muted; letter-spacing: .07em; text-transform: uppercase; }
+    .boxrect { fill: #fbfcfe; stroke: #c7cfda; stroke-width: 1.4; stroke-dasharray: 6 5; }
+    .node { stroke-width: 1.5; }
+    .node.strong { stroke-width: 2.4; }
+    .n-seq { fill: mix($primary-color, $white, 6%); stroke: $primary-color; }
+    .n-primer { fill: #ecf7f3; stroke: #0a7f66; }
+    .n-strain { fill: #fdf4e7; stroke: #a9640a; }
+    .n-data { fill: #f5effc; stroke: #7544c7; }
+    .ficon { fill: $white; stroke: #7544c7; stroke-width: 1.3; }
+    .ficon-fold { fill: none; stroke: #7544c7; stroke-width: 1.3; }
+    .op { fill: #eef0f3; stroke: #c2cad5; stroke-width: 1.4; }
+    .opt { font-size: 12px; font-weight: 600; fill: #49525f; }
+    .ops { font-size: 10px; fill: #6c7686; }
+    .edge { fill: none; stroke: #8d97a5; stroke-width: 1.6; }
+  }
+
+  // how it fits together ---------------------------------------------------
+  .landing-flow {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr auto 1fr;
+    gap: 20px;
+    align-items: center;
+
+    @include desktop {
+      grid-template-columns: 1fr;
+
+      .flow-arrow {
+        transform: rotate(90deg);
+        justify-self: center;
+      }
+    }
+  }
+
+  .flow-col {
+    display: grid;
+    gap: 10px;
+  }
+
+  .flow-label {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: $landing-muted;
+  }
+
+  .flow-box {
+    background: $white;
+    border: 1px solid $landing-line;
+    border-radius: 8px;
+    padding: 11px 16px;
+    color: $text-color-dark;
+    line-height: 1.5;
+
+    i {
+      color: $primary-color;
+      margin-right: 10px;
+    }
+  }
+
+  .flow-core {
+    border: 2px solid $primary-color;
+    padding: 20px;
+    color: $text-color;
+
+    strong {
+      color: $text-color-dark;
+    }
+  }
+
+  .flow-arrow {
+    font-size: 22px;
+    color: #8d97a5;
+  }
+
+  // comparison table -------------------------------------------------------
+  .landing-compare {
+    width: 100%;
+    min-width: 720px;
+    border-collapse: collapse;
+    font-size: 15px;
+
+    th,
+    td {
+      text-align: left;
+      padding: 13px 16px;
+      border-bottom: 1px solid $landing-line;
+      vertical-align: top;
+    }
+
+    thead th {
+      font-size: 12.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: $landing-muted;
+      border-bottom-width: 2px;
+
+      &.oc {
+        color: $primary-color;
+      }
+    }
+
+    tbody th {
+      font-weight: 600;
+      width: 32%;
+      color: $text-color-dark;
+    }
+
+    td.oc {
+      background: mix($primary-color, $white, 4%);
+    }
+
+    .mark-yes { color: #0a7f66; font-weight: 700; margin-right: 4px; }
+    .mark-no { color: $landing-muted; margin-right: 4px; }
+    .mark-unk { color: #a9640a; font-weight: 700; margin-right: 4px; }
+  }
+}
+
+// site footer (layouts/partials/footer.html) ------------------------------
+.site-footer {
+  padding: 32px 0;
+  border-top: 1px solid $border-color;
+  font-size: 15px;
+  color: $text-color;
+
+  a {
+    color: $primary-color;
+  }
+}

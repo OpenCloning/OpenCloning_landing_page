@@ -1,0 +1,10 @@
+{{- /*
+  Image or short looping video (.mp4 / .webm, played muted).
+  Context: dict "src" "alt".
+*/ -}}
+{{- $ext := lower (path.Ext .src) -}}
+{{- if in (slice ".mp4" ".webm") $ext -}}
+<video src="{{ .src | relURL }}" autoplay muted loop playsinline aria-label="{{ .alt }}"></video>
+{{- else -}}
+<img src="{{ .src | relURL }}" alt="{{ .alt }}" loading="lazy">
+{{- end -}}

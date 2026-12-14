@@ -1,0 +1,20 @@
+{{- /*
+  Row of buttons for the home page.
+  Context: dict "buttons" (list of {label, link, style}) "small" (bool).
+  style is primary, secondary or link. Buttons with an empty link are skipped.
+*/ -}}
+{{- $shown := slice -}}
+{{- range .buttons -}}{{- if .link -}}{{- $shown = $shown | append . -}}{{- end -}}{{- end -}}
+{{- $size := cond (eq .small true) " btn-sm" "" -}}
+{{- with $shown -}}
+<div class="landing-buttons">
+  {{- range . -}}
+  {{- $external := hasPrefix .link "http" -}}
+  {{- if eq .style "link" }}
+  <a href="{{ .link | safeURL }}" class="btn-link"{{ if $external }} target="_blank" rel="noopener"{{ end }}>{{ .label }} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+  {{- else }}
+  <a href="{{ .link | safeURL }}" class="btn {{ if eq .style "primary" }}btn-primary{{ else }}btn-outline-primary{{ end }}{{ $size }}"{{ if $external }} target="_blank" rel="noopener"{{ end }}>{{ .label }}</a>
+  {{- end -}}
+  {{- end }}
+</div>
+{{- end -}}

@@ -1,164 +1,244 @@
 {{ define "main" }}
+{{/* Home page. All the content is in the front matter of content/_index.md */}}
+<div class="landing">
 
-<!-- banner -->
-{{ with .Params.banner }}
-<section class="banner">
-    <div class="container">
-        <div class="row">
-            <div class="col-lg-10 mx-auto text-center">
-                <h1>{{ site.Title | markdownify }}</h1>
-                <p>{{ site.Params.description | markdownify }}</p>
-                {{ if .button.enable }}
-                {{ with .button }}
-                <div><a href="{{ .link | safeURL }}" title="{{ .label }}" class="btn btn-primary">{{ .label }}</a></div>
-                {{ end }}
-                {{ end }}
-
-                {{with .image}}<img src="{{ . | relURL }}" alt="" class="img-fluid mt-5" width="750px">{{end}}
-            </div>
+<!-- hero -->
+{{ with .Params.hero }}
+{{ $hero := . }}
+<section class="landing-hero">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="{{ if .media }}col-lg-7{{ else }}col-lg-9{{ end }}">
+        <h1>{{ .title | markdownify }}</h1>
+        <p class="lead">{{ .content | markdownify }}</p>
+        {{ partial "landing/buttons.html" (dict "buttons" .buttons) }}
+        {{ with .note }}<p class="landing-hero-note">{{ . | markdownify }}</p>{{ end }}
+      </div>
+      {{ with .media }}
+      <div class="col-lg-5 mt-5 mt-lg-0">
+        <div class="landing-hero-media">
+          {{ partial "landing/media.html" (dict "src" . "alt" $hero.media_alt) }}
         </div>
+      </div>
+      {{ end }}
     </div>
+  </div>
 </section>
 {{ end }}
-<!-- /banner -->
+<!-- /hero -->
 
-<!-- feature -->
-{{ with .Params.feature }}
+<!-- used at -->
+{{ with .Params.used_at }}
+{{ if and .enable .items }}
+<section class="landing-section landing-logos bg-light">
+  <div class="container">
+    <p class="landing-sub mb-3">{{ .title }}</p>
+    <div class="landing-logo-row">
+      {{ range .items }}
+      {{ $item := . }}
+      <a class="landing-logo" {{ with .link }}href="{{ . | safeURL }}" target="_blank" rel="noopener"{{ end }}>
+        {{ with .image }}<img src="{{ . | relURL }}" alt="{{ $item.name }}">{{ else }}{{ .name }}{{ end }}
+      </a>
+      {{ end }}
+    </div>
+  </div>
+</section>
+{{ end }}
+{{ end }}
+<!-- /used at -->
+
+<!-- worked example -->
+{{ with .Params.example }}
 {{ if .enable }}
-<section class="feature-section section bg-primary">
-    <div class="container">
-        <div class="row justify-content-center">
-            <div class="text-center">
-                <h2 class="section-title">{{ .title | markdownify }}</h2>
-            </div>
-            {{ range .feature_item }}
-            {{/* When clicked, the page will scroll to the section with the same id as the feature name */}}
-            <div class="col-md-3 col-sm-6 mb-4" onclick="window.location.href='#{{ .name | urlize }}'">
-                <div class="feature-card text-center">
-                    <i class="{{.icon}} mb-3"></i>
-                    <h4 class="mb-2">{{ .name | title }}</h4>
-                    <p>{{ .content | markdownify }}</p>
-                </div>
-            </div>
+<section class="landing-section" id="example">
+  <div class="container">
+    {{ partial "landing/section-header.html" . }}
+    <div class="landing-diagram">
+      {{ partial "landing/strategy-diagram.html" . }}
+    </div>
+    {{ partial "landing/buttons.html" (dict "buttons" .buttons) }}
+  </div>
+</section>
+{{ end }}
+{{ end }}
+<!-- /worked example -->
+
+<!-- how it fits together -->
+{{ with .Params.how_it_fits }}
+{{ if .enable }}
+<section class="landing-section" id="how-it-fits">
+  <div class="container">
+    {{ partial "landing/section-header.html" . }}
+    <div class="landing-flow">
+      <div class="flow-col">
+        <span class="flow-label">{{ .inputs.label }}</span>
+        {{ range .inputs.items }}
+        <div class="flow-box">{{ with .icon }}<i class="{{ . }} fa-fw" aria-hidden="true"></i>{{ end }}{{ .name }}</div>
+        {{ end }}
+      </div>
+      <div class="flow-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></div>
+      <div class="flow-col">
+        <span class="flow-label">{{ .core.label }}</span>
+        <div class="flow-box flow-core">
+          <strong>{{ .core.title }}</strong><br>
+          {{ .core.content | markdownify }}
+        </div>
+      </div>
+      <div class="flow-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></div>
+      <div class="flow-col">
+        <span class="flow-label">{{ .outputs.label }}</span>
+        {{ range .outputs.items }}
+        <div class="flow-box">{{ with .icon }}<i class="{{ . }} fa-fw" aria-hidden="true"></i>{{ end }}{{ .name }}</div>
+        {{ end }}
+      </div>
+    </div>
+  </div>
+</section>
+{{ end }}
+{{ end }}
+<!-- /how it fits together -->
+
+<!-- design cloning strategies -->
+{{ with .Params.features }}
+{{ if .enable }}
+<section class="landing-section bg-light" id="features">
+  <div class="container">
+    {{ partial "landing/section-header.html" . }}
+    <div class="row">
+      {{ range .items }}
+      <div class="col-lg-3 col-md-6 mb-4">{{ partial "landing/card.html" . }}</div>
+      {{ end }}
+    </div>
+    {{ partial "landing/buttons.html" (dict "buttons" .buttons) }}
+  </div>
+</section>
+{{ end }}
+{{ end }}
+<!-- /design cloning strategies -->
+
+<!-- opencloningdb -->
+{{ with .Params.opencloningdb }}
+{{ if .enable }}
+<section class="landing-section" id="opencloningdb">
+  <div class="container">
+    {{ partial "landing/section-header.html" . }}
+    <div class="row{{ if .media }} align-items-center{{ end }}">
+      {{ if .media }}
+      <div class="col-lg-6">
+        <div class="row">
+          {{ range .items }}
+          <div class="col-sm-6 mb-4">{{ partial "landing/card.html" . }}</div>
+          {{ end }}
+        </div>
+      </div>
+      <div class="col-lg-6 mb-4">
+        <div class="landing-media-frame">{{ partial "landing/media.html" (dict "src" .media "alt" .media_alt) }}</div>
+      </div>
+      {{ else }}
+      {{ range .items }}
+      <div class="col-lg-3 col-md-6 mb-4">{{ partial "landing/card.html" . }}</div>
+      {{ end }}
+      {{ end }}
+    </div>
+    {{ partial "landing/buttons.html" (dict "buttons" .buttons) }}
+  </div>
+</section>
+{{ end }}
+{{ end }}
+<!-- /opencloningdb -->
+
+<!-- ways to use -->
+{{ with .Params.ways_to_use }}
+{{ if .enable }}
+<section class="landing-section bg-light" id="ways-to-use">
+  <div class="container">
+    {{ partial "landing/section-header.html" . }}
+    <div class="row justify-content-center">
+      {{ range .items }}
+      <div class="col-lg-4 col-md-6 mb-4">{{ partial "landing/card.html" . }}</div>
+      {{ end }}
+    </div>
+  </div>
+</section>
+{{ end }}
+{{ end }}
+<!-- /ways to use -->
+
+<!-- integrate and automate -->
+{{ with .Params.integrate }}
+{{ if .enable }}
+<section class="landing-section" id="integrate">
+  <div class="container">
+    {{ partial "landing/section-header.html" . }}
+    <div class="row">
+      {{ range .items }}
+      <div class="col-md-6 mb-4">{{ partial "landing/card.html" . }}</div>
+      {{ end }}
+    </div>
+  </div>
+</section>
+{{ end }}
+{{ end }}
+<!-- /integrate and automate -->
+
+<!-- case studies -->
+{{ with .Params.case_studies }}
+{{ if and .enable .items }}
+<section class="landing-section bg-light" id="case-studies">
+  <div class="container">
+    {{ partial "landing/section-header.html" . }}
+    <div class="row">
+      {{ range .items }}
+      <div class="col-md-4 mb-4">{{ partial "landing/card.html" . }}</div>
+      {{ end }}
+    </div>
+  </div>
+</section>
+{{ end }}
+{{ end }}
+<!-- /case studies -->
+
+<!-- comparison -->
+{{ with .Params.comparison }}
+{{ if .enable }}
+<section class="landing-section" id="comparison">
+  <div class="container">
+    {{ partial "landing/section-header.html" . }}
+    <div class="table-responsive">
+      <table class="landing-compare">
+        <thead>
+          <tr>
+            <th scope="col"><span class="sr-only">Feature</span></th>
+            {{ range $i, $col := .columns }}
+            <th scope="col"{{ if eq $i 0 }} class="oc"{{ end }}>{{ $col }}</th>
             {{ end }}
-        </div>
+          </tr>
+        </thead>
+        <tbody>
+          {{ range .rows }}
+          <tr>
+            <th scope="row">{{ .feature }}</th>
+            {{ range $i, $cell := .cells }}
+            <td{{ if eq $i 0 }} class="oc"{{ end }}>
+              {{- if eq .mark "yes" -}}
+              <span class="mark-yes" aria-hidden="true">&#10003;</span><span class="sr-only">Yes:</span>
+              {{- else if eq .mark "no" -}}
+              <span class="mark-no" aria-hidden="true">&ndash;</span><span class="sr-only">No:</span>
+              {{- else -}}
+              <span class="mark-unk" aria-hidden="true">?</span><span class="sr-only">Unknown:</span>
+              {{- end }} {{ .text | markdownify -}}
+            </td>
+            {{ end }}
+          </tr>
+          {{ end }}
+        </tbody>
+      </table>
     </div>
+  </div>
 </section>
 {{ end }}
 {{ end }}
-<!-- /feature -->
+<!-- /comparison -->
 
-<!-- button link -->
-{{ with .Params.button_link }}
-{{ if .enable }}
-<section class="section text-center button-link-section">
-    <h2 class="section-title">{{ .title | markdownify }}</h2>
-    <a href="{{ .link | safeURL }}" title="{{ .label }}" class="btn">{{ .label }}</a>
-</section>
-{{ end }}
-{{ end }}
-<!-- /button link -->
-
-
-<!-- service -->
-{{ with .Params.service }}
-{{ if .enable }}
-{{ range $i,$p := .service_item }}
-{{if modBool $i 2}}
-<section class="section" id="{{ .title | urlize }}">
-    <div class="container px-4">
-        <div class="row align-items-center">
-            <div class="col-md-6 order-1 order-md-2 text-center text-md-right">
-                {{ partial "section-content.html" . }}
-            </div>
-            <div class="col-md-6 order-1 order-md-2 mb-4 mb-md-0">
-                {{ partial "panel-display.html" . }}
-            </div>
-        </div>
-    </div>
-</section>
-{{ else }}
-<section class="section bg-light" id="{{ .title | urlize }}">
-    <div class="container px-4">
-        <div class="row align-items-center">
-            <div class="col-md-6 mb-4 mb-md-0 order-2 order-md-1">
-                {{ partial "panel-display.html" . }}
-            </div>
-            <div class="col-md-6 text-left pl-4 text-center text-md-left order-1 order-md-2">
-                {{ partial "section-content.html" . }}
-            </div>
-        </div>
-    </div>
-</section>
-{{ end }}
-{{ end }}
-{{ end }}
-{{ end }}
-<!-- /service -->
-
-<!-- screenshot -->
-{{ with .Params.screenshot }}
-{{ if .enable }}
-<section class="section pb-0">
-    <div class="container">
-        <div class="row">
-            <div class="col-lg-8 mx-auto text-center">
-                <h2 class="section-title">{{ .title | markdownify }}</h2>
-            </div>
-        </div>
-    </div>
-    {{ with .image }} <img src="{{ . | relURL }}" alt="" class="img-fluid w-100">{{ end }}
-</section>
-{{ end }}
-{{ end }}
-<!-- /screenshot -->
-
-<!-- call to action -->
-{{ with .Params.call_to_action }}
-{{ if .enable }}
-<section class="section bg-light call-to-action-section">
-    <div class="text-center container section shadow rounded-lg px-4 bg-white">
-        <div class="row">
-            <div class="col-lg-7 mx-auto">
-                <h2 class="section-title mb-3">{{ .title | markdownify }}</h2>
-                {{with .content }}<p class="mb-4 lead">{{ . | markdownify }}</p>{{ end }}
-            </div>
-        </div>
-
-        <div class="text-center"></div>
-        {{ range .buttons }}
-        {{ if .enable }}
-        <a href="{{ .link | relURL }}" target="_blank" title="{{ .label }}" class="btn btn-primary m-2"
-            style="font-size: 1.5em;"> {{ .label
-            }}</a>
-        {{ end }}
-        {{ end }}
-        {{ with $.Params.logo }}
-        {{ if .enable }}
-
-        <div class="logo-container mt-4 justify-content-center align-items-center text-center">
-            <h3 class="section-title mb-3 mt-3">{{ .title | markdownify }}</h3>
-            <div class="row justify-content-center">
-                {{ range .logo_items }}
-                <div class="col-lg-2 col-md-3 col-sm-4 col-6 logo-item mb-4 align-items-center justify-content-center">
-                    <a href="{{ .link | relURL }}" title="{{ .image }}"
-                        class="d-flex align-items-center justify-content-center h-100">
-                        <img src="{{ .image | relURL }}" alt="" class="img-fluid">
-                    </a>
-                </div>
-                {{ end }}
-            </div>
-        </div>
-        {{ end }}
-        {{ end }}
-
-    </div>
-    </div>
-</section>
-{{ end }}
-{{ end }}
-<!-- /call to action -->
-
-
-
+</div>
 {{ end }}

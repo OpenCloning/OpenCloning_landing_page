@@ -14,47 +14,62 @@ unsafe = true
 theme = "bigspring-light"
 
 [menu]
+# Main navigation. The first three point to sections of the home page.
 [[menu.main]]
-identifier = "Home"
-name = "Home"
-title = "Home"
-url = "/"
+name = "Overview"
+url = "/#how-it-fits"
 weight = 1
 
 [[menu.main]]
-identifier = "Getting Started"
-name = "Getting Started"
-title = "Getting Started"
-url = "getting-started/"
+name = "For teams"
+url = "/#opencloningdb"
 weight = 2
 
 [[menu.main]]
-identifier = "People"
-name = "People"
-title = "People"
-url = "people/"
+name = "Developers"
+url = "/#integrate"
 weight = 3
 
 [[menu.main]]
-identifier = "Success stories"
-name = "Success stories"
-title = "Success stories"
-url = "success-stories/"
+name = "Getting Started"
+url = "getting-started/"
 weight = 4
 
 [[menu.main]]
-identifier = "Contact"
-name = "Contact"
-title = "Contact"
-url = "contact/"
+name = "People"
+url = "people/"
 weight = 5
 
 [[menu.main]]
-identifier = "Changelog"
 name = "Changelog"
-title = "Changelog"
 url = "changelog/"
 weight = 6
+
+[[menu.main]]
+name = "Contact"
+url = "contact/"
+weight = 7
+
+# Footer links (layouts/partials/footer.html)
+[[menu.footer]]
+name = "People"
+url = "people/"
+weight = 1
+
+[[menu.footer]]
+name = "Changelog"
+url = "changelog/"
+weight = 2
+
+[[menu.footer]]
+name = "Contact"
+url = "contact/"
+weight = 3
+
+[[menu.footer]]
+name = "GitHub"
+url = "https://github.com/manulera/OpenCloning"
+weight = 4
 
 #################### default parameters ################################
 [params]
@@ -65,6 +80,8 @@ description = "An Open-Source web application for DNA engineering"
 author = "Manuel Lera-Ramirez"
 favicon = "images/web/favicon.ico"
 # image = "images/logo.png" # this image will be used as fallback if a page has no image of its own
+# Shown at the end of the footer (markdown)
+footer_content = "Managed hosting by [LabLore](https://lablore.bio)"
 
 [params.variables]
 # Blue combination

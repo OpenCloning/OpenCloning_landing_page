@@ -1,0 +1,58 @@
+{{- /* Worked example: one OpenCloning strategy, from source sequences to a validated strain. Styles in assets/scss/templates/_landing.scss (.landing-diagram). */ -}}
+<svg viewBox="0 0 1190 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A plasmid from Addgene and two primers go into a PCR; the product and a genome region go into a transformation that produces the MYO1-GFP allele and, from the parent strain BY4741, the child strain. Two sequencing reads validate the allele.">
+  <defs><marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8d97a5"/></marker></defs>
+  <text class="bl" x="18" y="46">One OpenCloning strategy</text>
+  <rect class="boxrect" x="16" y="56" width="1032" height="330" rx="10"/>
+  <rect class="node n-primer" x="34" y="76" width="210" height="53" rx="6"/>
+    <text class="nt" x="139" y="100" text-anchor="middle">MYO1-GFP_fwd</text>
+    <text class="ns" x="139" y="117" text-anchor="middle">103 nt · 80 nt homology arm</text>
+  <rect class="node n-primer" x="34" y="142" width="210" height="53" rx="6"/>
+    <text class="nt" x="139" y="166" text-anchor="middle">MYO1-GFP_rvs</text>
+    <text class="ns" x="139" y="183" text-anchor="middle">99 nt · 80 nt homology arm</text>
+  <rect class="node n-seq" x="34" y="208" width="210" height="70" rx="6"/>
+    <text class="nt" x="139" y="232" text-anchor="middle">pFA6a-GFP(S65T)-kanMX6</text>
+    <text class="ns" x="139" y="249" text-anchor="middle">Addgene 39292</text>
+    <text class="ns" x="139" y="266" text-anchor="middle">4882 bp · circular</text>
+  <rect class="node n-seq" x="34" y="292" width="210" height="70" rx="6"/>
+    <text class="nt" x="139" y="316" text-anchor="middle">MYO1</text>
+    <text class="ns" x="139" y="333" text-anchor="middle">GCF_000146045.2 · NC_001140.6</text>
+    <text class="ns" x="139" y="350" text-anchor="middle">151166..157952 · gene YHR023W</text>
+  <path class="edge" d="M244,102 L256,102 L256,243 L244,243"/>
+  <path class="edge" d="M244,168 L256,168"/>
+  <path class="edge" d="M256,168 L282,168" marker-end="url(#arw)"/>
+  <rect class="op" x="282" y="151" width="80" height="34" rx="17"/>
+    <text class="opt" x="322" y="173" text-anchor="middle">PCR</text>
+  <path class="edge" d="M362,168 L382,168" marker-end="url(#arw)"/>
+  <rect class="node n-seq" x="382" y="141" width="170" height="53" rx="6"/>
+    <text class="nt" x="467" y="165" text-anchor="middle">PCR product</text>
+    <text class="ns" x="467" y="182" text-anchor="middle">2513 bp · linear</text>
+  <path class="edge" d="M552,168 L584,168 L584,265"/>
+  <path class="edge" d="M244,327 L584,327 L584,265"/>
+  <path class="edge" d="M584,265 L620,265" marker-end="url(#arw)"/>
+  <rect class="op" x="620" y="240" width="170" height="50" rx="17"/>
+    <text class="opt" x="705" y="263" text-anchor="middle">Transformation</text>
+    <text class="ops" x="705" y="279" text-anchor="middle">homologous recombination</text>
+  <path class="edge" d="M790,265 L822,265" marker-end="url(#arw)"/>
+  <rect class="node n-seq strong" x="822" y="238" width="210" height="53" rx="6"/>
+    <text class="nt" x="927" y="262" text-anchor="middle">MYO1-GFP_allele</text>
+    <text class="ns" x="927" y="279" text-anchor="middle">9137 bp · linear</text>
+  <path class="edge" d="M1032,265 L1050,265"/>
+  <path class="edge" d="M1050,260 L1050,314"/>
+  <path class="edge" d="M1050,260 L1066,260" marker-end="url(#arw)"/>
+  <path class="edge" d="M1050,314 L1066,314" marker-end="url(#arw)"/>
+  <text class="el" x="1066" y="230">validates</text>
+  <rect class="node n-data" x="1066" y="238" width="112" height="44" rx="6"/>
+    <path class="ficon" d="M1079,249.0 L1092,249.0 L1098,255.0 L1098,271.0 L1079,271.0 Z"/><path class="ficon-fold" d="M1092,249.0 L1092,255.0 L1098,255.0"/>
+    <text class="nf" x="1107" y="264">read_1.ab1</text>
+  <rect class="node n-data" x="1066" y="292" width="112" height="44" rx="6"/>
+    <path class="ficon" d="M1079,303.0 L1092,303.0 L1098,309.0 L1098,325.0 L1079,325.0 Z"/><path class="ficon-fold" d="M1092,303.0 L1092,309.0 L1098,309.0"/>
+    <text class="nf" x="1107" y="318">read_2.ab1</text>
+  <rect class="node n-strain" x="470" y="416" width="180" height="53" rx="6"/>
+    <text class="nt" x="560" y="440" text-anchor="middle">BY4741</text>
+    <text class="ns" x="560" y="457" text-anchor="middle">parent strain</text>
+  <rect class="node n-strain strong" x="822" y="416" width="210" height="53" rx="6"/>
+    <text class="nt" x="927" y="440" text-anchor="middle">MYO1-GFP (BY4741)</text>
+    <text class="ns" x="927" y="457" text-anchor="middle">child strain</text>
+  <path class="edge" d="M650,442 L822,442" marker-end="url(#arw)"/>
+  <path class="edge" d="M705,290 L705,442"/>
+</svg>
