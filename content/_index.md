@@ -172,7 +172,7 @@ ways_to_use:
               link: "https://github.com/manulera/OpenCloning"
             - label: "Support"
               link: "https://lablore.bio"
-  footer: "Need a new cloning method or an integration with your ELN or LIMS? [We do custom development](/contact), and changes are released as open source."
+  footer: "Need a new cloning method or an integration with your ELN or LIMS? [We do custom development](/contact)."
 
 ####################### Integrate and automate #########################
 integrate:

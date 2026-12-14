@@ -66,7 +66,7 @@ examples:
 
 call_to_action:
   title: "Need something built?"
-  content: "If you want help automating a workflow, or a cloning method that OpenCloning does not support yet, get in touch. Changes we make are released as open source."
+  content: "If you want help automating a workflow, or a cloning method that OpenCloning does not support yet, get in touch."
   buttons:
     - label: "Get in touch"
       link: "/contact"
