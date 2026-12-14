@@ -30,7 +30,7 @@
 <!-- used at -->
 {{ with .Params.used_at }}
 {{ if and .enable .items }}
-<section class="landing-section landing-logos bg-light">
+<section class="landing-section landing-logos">
   <div class="container">
     <p class="landing-sub mb-3">{{ .title }}</p>
     <div class="landing-logo-row">
@@ -178,7 +178,7 @@
 <!-- ways to use -->
 {{ with .Params.ways_to_use }}
 {{ if .enable }}
-<section class="landing-section bg-light" id="ways-to-use">
+<section class="landing-section" id="ways-to-use">
   <div class="container">
     {{ partial "landing/section-header.html" . }}
     <div class="row">
@@ -226,7 +226,7 @@
     {{ partial "landing/section-header.html" . }}
     <div class="row">
       {{ range .items }}
-      <div class="col-md-6 mb-4">{{ partial "landing/card.html" . }}</div>
+      <div class="col-lg-3 col-md-6 mb-4">{{ partial "landing/card.html" . }}</div>
       {{ end }}
     </div>
   </div>
@@ -238,7 +238,7 @@
 <!-- case studies -->
 {{ with .Params.case_studies }}
 {{ if and .enable .items }}
-<section class="landing-section bg-light" id="case-studies">
+<section class="landing-section" id="case-studies">
   <div class="container">
     {{ partial "landing/section-header.html" . }}
     <div class="row">

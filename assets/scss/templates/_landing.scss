@@ -20,6 +20,13 @@ $landing-muted: #5b6472;
     }
   }
 
+  // Backgrounds alternate white / light over the sections that are shown, so
+  // hiding or removing one keeps the pattern. The hero is the first <section>,
+  // so the first section after it is white.
+  > .landing-section:nth-of-type(odd) {
+    background-color: $light;
+  }
+
   .landing-sub {
     color: $text-color;
     font-size: 17px;
@@ -640,9 +647,12 @@ $landing-muted: #5b6472;
   .k-data { color: #7544c7; }
 
   // worked example diagram -------------------------------------------------
+  #example {
+    padding-bottom: 40px;
+  }
+
   .landing-diagram {
     overflow-x: auto;
-    margin-bottom: 24px;
 
     svg {
       display: block;

@@ -182,29 +182,25 @@ integrate:
   items:
     - title: "Python"
       content: "Automate cloning strategies with Python, in scripts or notebooks, and open the result in the web app."
-      # Path of a code file, relative to the content folder
-      code: "opencloning_script1.py"
       buttons:
         - label: "Automate with Python"
           link: "/automation"
           style: link
     - tag: "New"
       title: "AI assistants (MCP server)"
-      content: "Describe a cloning workflow to an AI assistant that supports the Model Context Protocol, such as Claude. The assistant builds the strategy step by step with OpenCloning's operations and primer design, and returns a file that opens in the web app."
-      # TODO: short screen recording (.mp4/.webm or .gif): a request in the assistant -> resulting strategy in the app
-      media: ""
+      content: "Describe a cloning workflow to an AI assistant that supports the Model Context Protocol (MCP). It builds the strategy with OpenCloning's operations and returns a file that opens in the web app."
       buttons:
         - label: "Set up the MCP server"
           link: "https://mcp.opencloning.org"
           style: link
     - title: "eLabFTW"
-      content: "OpenCloning is integrated into eLabFTW, the open-source electronic lab notebook. Cloning strategies designed in OpenCloning are saved to notebook entries, with the resulting sequences linked to the resources they were made from."
+      content: "OpenCloning is built into eLabFTW, the open-source lab notebook. Strategies are saved to notebook entries, with the sequences linked to the resources they were made from."
       buttons:
         - label: "Read how it works"
           link: "/success-stories#elabftw"
           style: link
     - title: "Open data model"
-      content: "Cloning strategies are exported as JSON following a data model defined with LinkML, so they can be read and validated by other tools."
+      content: "Strategies are exported as JSON following a data model defined with LinkML, so other tools can read and validate them."
       buttons:
         - label: "Data model on GitHub"
           link: "https://github.com/OpenCloning/OpenCloning_LinkML"
