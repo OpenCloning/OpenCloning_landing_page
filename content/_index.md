@@ -107,7 +107,7 @@ opencloningdb:
   enable: true
   title: "OpenCloningDB: a system of record for your team"
   # TODO: link "run it yourself" to the OpenCloningDB deployment docs once they exist.
-  content: "The same tools with a database behind them. Everything your team designs and builds is kept there with the record of how it was made, so the whole collection is traceable and not just each design on its own. Open source like the rest: run it yourself, or [have us host it](#ways-to-use)."
+  content: "The same tools with a database behind them. Everything your team designs and builds is kept there with the record of how it was made, so the whole collection is traceable and not just each design on its own. Open source like the rest: run it yourself, or [have us host it](#ways-to-use-db)."
   items:
     - title: "Everything in one place"
       content: "The sequences, primers, constructs and strains your team has made, shared and searchable, instead of files spread across people's drives."
@@ -123,7 +123,7 @@ opencloningdb:
   media_alt: "OpenCloningDB"
   buttons:
     - label: "Get OpenCloningDB for your team"
-      link: "#ways-to-use"
+      link: "#ways-to-use-db"
       style: primary
     - label: "Try the demo"
       link: "" # TODO: demo video, until the public test instance exists
@@ -133,53 +133,50 @@ opencloningdb:
       style: link
 
 ####################### Ways to use OpenCloning #########################
+# One panel per product, each with its options as compact rows.
+# Each option has a list of links; links with an empty `link` are skipped,
+# and an option with none is shown as "Coming soon".
 ways_to_use:
   enable: true
   title: "Ways to use OpenCloning"
   content: "All OpenCloning software is open source under the MIT licence. Hosting, support and development are offered as services."
-  items:
-    - tag: "Try"
-      title: "Web app"
-      content: "Free, runs in the browser, no account. Strategies are saved as files."
-      buttons:
-        - label: "Open the app"
-          link: "https://app.opencloning.org"
-          style: secondary
-    - tag: "Explore"
-      title: "Demo database"
-      content: "A public OpenCloningDB instance with an example collection of plasmids, primers and strains, to try before committing."
-      buttons:
-        - label: "Coming soon – watch the video"
-          link: "" # TODO: demo video
-          style: secondary
-    - tag: "Run it, hosted"
-      title: "Managed hosting"
-      content: "We run OpenCloningDB for your team: setup, updates, backups, user accounts, and onboarding. Support is included, and quarterly payment is available for grant-funded work."
-      highlight: true
-      buttons:
-        - label: "Plans and pricing"
-          link: "https://lablore.bio"
-          style: primary
-        - label: "Book a demo"
-          link: "" # TODO: booking link
-          style: link
-    - tag: "Run it yourself"
-      title: "Self-hosted"
-      content: "Deploy OpenCloningDB on your own servers with Docker. The deployment documentation is public, and a support contract is available for teams that want help from us."
-      buttons:
-        - label: "Deployment docs"
-          link: "" # TODO: OpenCloningDB deployment docs
-          style: secondary
-        - label: "Support contract"
-          link: "/contact"
-          style: link
-    - tag: "Extend"
-      title: "Custom development"
-      content: "New cloning methods, integrations with your ELN or LIMS, and features for your workflow. Changes are released as open source."
-      buttons:
-        - label: "Get in touch"
-          link: "/contact"
-          style: secondary
+  products:
+    - title: "OpenCloning"
+      content: "The cloning app. Design strategies and save them as files. Free, no account needed."
+      options:
+        - title: "Web app"
+          content: "In your browser, nothing to install."
+          links:
+            - label: "Open"
+              link: "https://app.opencloning.org"
+        - title: "Run it locally"
+          content: "Your own instance of the app, with Docker."
+          links:
+            - label: "Docs"
+              link: "https://docs.opencloning.org/running_your_own_instance/"
+    - title: "OpenCloningDB"
+      id: "ways-to-use-db"
+      content: "The app plus a shared database for your team: sequences, primers and strains, each with the record of how it was made."
+      options:
+        - title: "Demo"
+          content: "A public instance with an example collection."
+          links:
+            - label: "Watch"
+              link: "" # TODO: demo video, until the public instance exists
+        - title: "Hosted by us"
+          content: "Setup, updates, backups, accounts and onboarding, with support. Quarterly payment available for grant-funded work."
+          links:
+            - label: "Plans"
+              link: "https://lablore.bio"
+          highlight: true
+        - title: "Self-hosted"
+          content: "On your own servers, with Docker. Support contracts available."
+          links:
+            - label: "GitHub"
+              link: "https://github.com/manulera/OpenCloning"
+            - label: "Support"
+              link: "https://lablore.bio"
+  footer: "Need a new cloning method or an integration with your ELN or LIMS? [We do custom development](/contact), and changes are released as open source."
 
 ####################### Integrate and automate #########################
 integrate:

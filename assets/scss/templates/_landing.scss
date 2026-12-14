@@ -243,11 +243,11 @@ $landing-muted: #5b6472;
     border-radius: 10px;
 
     .card-body {
-      padding: 22px;
+      padding: 18px;
     }
 
     h3 {
-      font-size: 20px;
+      font-size: 17px;
       color: $text-color-dark;
       margin-bottom: 8px;
     }
@@ -272,6 +272,98 @@ $landing-muted: #5b6472;
 
   .landing-card-highlight {
     border: 2px solid $primary-color;
+  }
+
+  // ways to use: one panel per product, options as rows -----------------------
+  .landing-product {
+    background: $white;
+    border: 1px solid $landing-line;
+    border-radius: 10px;
+    padding: 22px 22px 10px;
+
+    h3 {
+      font-size: 20px;
+      color: $text-color-dark;
+      margin-bottom: 6px;
+    }
+  }
+
+  .landing-product-intro {
+    font-size: 15px;
+    margin-bottom: 12px;
+  }
+
+  .landing-options {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .landing-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 10px;
+    margin: 0 -10px;
+    border-top: 1px solid $landing-line;
+    border-radius: 6px;
+
+    &.is-highlight {
+      background: mix($primary-color, $white, 6%);
+      border-top-color: transparent;
+
+      + .landing-option {
+        border-top-color: transparent;
+      }
+    }
+  }
+
+  .option-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.45;
+  }
+
+  .option-title {
+    font-weight: 600;
+    color: $text-color-dark;
+  }
+
+  .option-desc {
+    font-size: 14px;
+    color: $landing-muted;
+  }
+
+  .option-links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    flex-shrink: 0;
+    gap: 2px;
+  }
+
+  .option-link,
+  .option-soon {
+    flex-shrink: 0;
+    font-size: 15px;
+    white-space: nowrap;
+  }
+
+  .option-soon {
+    font-size: 13px;
+    color: $landing-muted;
+    font-style: italic;
+  }
+
+  .landing-ways-footer {
+    font-size: 15px;
+    margin: 8px 0 0;
+
+    a {
+      color: $primary-color;
+      font-weight: 600;
+    }
   }
 
   .landing-tag {

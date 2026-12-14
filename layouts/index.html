@@ -182,11 +182,37 @@
 <section class="landing-section bg-light" id="ways-to-use">
   <div class="container">
     {{ partial "landing/section-header.html" . }}
-    <div class="row justify-content-center">
-      {{ range .items }}
-      <div class="col-lg-4 col-md-6 mb-4">{{ partial "landing/card.html" . }}</div>
+    <div class="row">
+      {{ range .products }}
+      <div class="col-lg-6 mb-4">
+        <div class="landing-product h-100"{{ with .id }} id="{{ . }}"{{ end }}>
+          <h3>{{ .title }}</h3>
+          <p class="landing-product-intro">{{ .content | markdownify }}</p>
+          <ul class="landing-options">
+            {{ range .options }}
+            <li class="landing-option{{ if .highlight }} is-highlight{{ end }}">
+              <div class="option-text">
+                <span class="option-title">{{ .title }}{{ with .tag }} <span class="option-tag">{{ . }}</span>{{ end }}</span>
+                <span class="option-desc">{{ .content | markdownify }}</span>
+              </div>
+              {{ $links := where (.links | default slice) "link" "!=" "" }}
+              {{ with $links }}
+              <div class="option-links">
+                {{ range . }}
+                <a class="btn-link option-link" href="{{ .link | safeURL }}"{{ if hasPrefix .link "http" }} target="_blank" rel="noopener"{{ end }}>{{ .label }} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                {{ end }}
+              </div>
+              {{ else }}
+              <span class="option-soon">Coming soon</span>
+              {{ end }}
+            </li>
+            {{ end }}
+          </ul>
+        </div>
+      </div>
       {{ end }}
     </div>
+    {{ with .footer }}<p class="landing-ways-footer">{{ . | markdownify }}</p>{{ end }}
   </div>
 </section>
 {{ end }}
