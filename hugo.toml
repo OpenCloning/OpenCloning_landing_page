@@ -6,6 +6,11 @@ theme = "bigspring-light"
 # paginate = 3
 # post excerpt
 summaryLength = 15
+# robots.txt from layouts/robots.txt (points crawlers to the sitemap)
+enableRobotsTXT = true
+# No tags or categories: without this, Hugo makes empty /tags/ and /categories/ pages
+# and lists them in the sitemap.
+disableKinds = ["taxonomy", "term"]
 
 # unsafe html
 [markup.goldmark.renderer]
@@ -71,7 +76,7 @@ author = "Manuel Lera-Ramirez"
 favicon = "images/web/favicon.ico"
 # Link preview image, used when a page has no `image` of its own. Best as a 1200x630 PNG/JPG
 # (wide images get the large preview card); SVG is not supported by most sites.
-image = "images/web/logo512.png"
+image = "images/web/og_image.png"
 # Shown at the end of the footer (markdown)
 footer_content = "Managed hosting by [LabLore](https://lablore.bio)"
 

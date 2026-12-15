@@ -9,6 +9,9 @@
 #   left empty (marked TODO) without breaking the page.
 # - Text fields are markdown (inline HTML is allowed).
 
+# Browser tab, search results and link previews. Not shown on the page (the hero title is).
+title: "OpenCloning: an open-source DNA engineering platform"
+
 ####################### Hero #########################
 hero:
   title: "OpenCloning"
@@ -27,7 +30,7 @@ hero:
   media_alt: "Designing a cloning strategy in the OpenCloning web app."
   # Videos only: image shown until the video plays, ideally a frame of the video
   # (`ffmpeg -ss 1 -i video.mp4 -frames:v 1 poster.jpg`). While empty, the first frame is shown.
-  media_poster: ""
+  media_poster: "images/hero_poster.jpg"
 
 ####################### Used at #########################
 # Only with each organisation's permission. Plain names are fine if logos can't be
@@ -123,10 +126,10 @@ opencloningdb:
     - icon: "fa-solid fa-file-waveform"
       title: "Evidence attached."
       content: "Sequencing results kept with the construct or strain they validate."
-  # TODO: screenshot or short video (.mp4/.webm) of OpenCloningDB: the collection, and one
-  # construct with its full history.
-  media: ""
-  media_alt: "OpenCloningDB"
+  # Screenshot or short video (.mp4/.webm) of OpenCloningDB.
+  # TODO: maybe a video showing one construct with its full history.
+  media: "images/opencloningdb_sequences.png"
+  media_alt: "The sequence collection in OpenCloningDB: plasmids, linear DNA and alleles, searchable by name, type, tags and author."
   buttons:
     - label: "Get OpenCloningDB for your team"
       link: "#ways-to-use-db"

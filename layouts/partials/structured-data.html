@@ -1,0 +1,56 @@
+{{- /*
+  JSON-LD for search engines and LLMs (home page only): what OpenCloning is, who
+  provides it, and the website. Check it with https://validator.schema.org.
+  `featureList` is taken from the comparison table in content/_index.md: the rows in a
+  group (cloning and genome engineering methods) where OpenCloning is marked "yes".
+*/ -}}
+{{- $features := slice }}
+{{- with .Params.comparison }}
+{{- range .rows }}
+{{- range .rows }}
+{{- if eq (index .cells 0).mark "yes" }}{{ $features = $features | append .feature }}{{ end }}
+{{- end }}
+{{- end }}
+{{- end }}
+
+{{- $orgID := "https://lablore.bio/#organization" }}
+{{- $appID := printf "%s#software" site.BaseURL }}
+
+{{- $org := dict
+  "@type" "Organization"
+  "@id" $orgID
+  "name" "LabLore"
+  "url" "https://lablore.bio"
+}}
+
+{{- $app := dict
+  "@type" "WebApplication"
+  "@id" $appID
+  "name" site.Title
+  "url" site.BaseURL
+  "description" (.Description | default site.Params.description)
+  "applicationCategory" "ScientificApplication"
+  "applicationSubCategory" "DNA cloning and genome engineering"
+  "operatingSystem" "Any (runs in the web browser)"
+  "installUrl" "https://app.opencloning.org"
+  "softwareHelp" (dict "@type" "CreativeWork" "url" "https://docs.opencloning.org")
+  "license" "https://opensource.org/licenses/MIT"
+  "isAccessibleForFree" true
+  "offers" (dict "@type" "Offer" "price" "0" "priceCurrency" "USD")
+  "author" (dict "@type" "Person" "name" site.Params.author)
+  "provider" (dict "@id" $orgID)
+  "sameAs" (slice "https://github.com/manulera/OpenCloning")
+  "screenshot" (site.Params.image | absURL)
+}}
+{{- with $features }}{{ $app = merge $app (dict "featureList" .) }}{{ end }}
+
+{{- $site := dict
+  "@type" "WebSite"
+  "@id" (printf "%s#website" site.BaseURL)
+  "name" site.Title
+  "url" site.BaseURL
+  "about" (dict "@id" $appID)
+  "publisher" (dict "@id" $orgID)
+}}
+
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" (slice $app $org $site) | jsonify | safeJS }}</script>

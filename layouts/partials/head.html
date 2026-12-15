@@ -1,9 +1,10 @@
 <meta charset="utf-8">
-<title>{{.Title | default site.Title}}</title>
+{{- /* Home: its own title (content/_index.md). Other pages: "Page | OpenCloning". */}}
+{{- $title := cond .IsHome (.Title | default site.Title) (printf "%s | %s" .Title site.Title) }}
+<title>{{ $title }}</title>
 <meta name="description" content="{{.Description | default site.Params.description}}">
 
 <!-- link previews (Slack, LinkedIn, Bluesky, ...): a page's `image` param, else site.Params.image -->
-{{- $title := cond .IsHome site.Title (printf "%s | %s" .Title site.Title) }}
 {{- $description := .Description | default site.Params.description }}
 {{- $image := .Params.image | default site.Params.image }}
 <meta property="og:type" content="website">
@@ -28,10 +29,14 @@
 <meta name="twitter:image" content="{{ . | absURL }}">
 {{- end }}
 
+{{- if .IsHome }}
+{{ partial "structured-data.html" . }}
+{{- end }}
+
 <!-- syntax highlighting CSS -->
 <link rel="stylesheet" href="/css/prism.css">
 <!-- syntax highlighting JS -->
-<script src="/js/prism.js"></script>
+<script src="/js/prism.js" defer></script>
 <!-- other javascript -->
 <script src="/js/script.js"></script>
 
@@ -47,7 +52,7 @@
 {{ end }}
 <link rel="canonical" href="{{ .Permalink }}" itemprop="url" />
 
-<link rel="apple-touch-icon" href="{{ " images/web/logo192.png" | absURL }}" />
+<link rel="apple-touch-icon" href="{{ "images/web/logo192.png" | absURL }}" />
 <!--Favicon-->
 <link rel="shortcut icon" href="{{ site.Params.favicon | absURL }}" type="image/x-icon">
 <link rel="icon" href="{{ site.Params.favicon | absURL }}" type="image/x-icon">

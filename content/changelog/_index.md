@@ -1,4 +1,7 @@
-# Changelog
+---
+title: "Changelog"
+description: "New features and changes in OpenCloning, the open-source software for DNA cloning and genome engineering."
+---
 
 Main user-facing changes are listed here. For a full list of changes, see the GitHub release notes of the [frontend](https://github.com/manulera/OpenCloning_frontend/blob/master/apps/opencloning/CHANGELOG.md) and [backend](https://github.com/manulera/OpenCloning_backend/releases) repositories.
 
