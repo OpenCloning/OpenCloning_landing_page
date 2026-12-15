@@ -43,7 +43,7 @@ To modify existing content, simply edit the markdown file.
 Put your file in the `static` folder, if it's an image, put it in `static/images`. Then, in the markdown or html files you can reference it using the below path (don't forget the `/` at the beginning!).
 
 ```html
-<img src="/images/service-3.png">
+<img src="/images/cloning_strategy.png">
 ```
 
 ### Formatting and templates

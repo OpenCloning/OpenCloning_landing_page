@@ -258,6 +258,8 @@ comparison:
           cells: [{ mark: "yes" }, { mark: "yes" }, { mark: "yes" }]
         - feature: "Golden Gate"
           cells: [{ mark: "yes" }, { mark: "yes" }, { mark: "yes" }]
+        - feature: "Gibson / In-Fusion / NEBuilder"
+          cells: [{ mark: "yes" }, { mark: "yes" }, { mark: "yes" }]
         - feature: "Gateway"
           cells: [{ mark: "yes" }, { mark: "no" }, { mark: "yes" }]
         - feature: "TOPO cloning"

@@ -66,10 +66,12 @@ weight = 3
 # logo = "images/logo.png"
 # logo_width = "200px"
 # OpenGraph / Twitter Card metadata
-description = "An Open-Source web application for DNA engineering"
+description = "Open-source platform to plan, automate and document cloning and genome engineering, from primers and plasmids to strains."
 author = "Manuel Lera-Ramirez"
 favicon = "images/web/favicon.ico"
-# image = "images/logo.png" # this image will be used as fallback if a page has no image of its own
+# Link preview image, used when a page has no `image` of its own. Best as a 1200x630 PNG/JPG
+# (wide images get the large preview card); SVG is not supported by most sites.
+image = "images/web/logo512.png"
 # Shown at the end of the footer (markdown)
 footer_content = "Managed hosting by [LabLore](https://lablore.bio)"
 
