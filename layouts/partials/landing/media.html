@@ -1,10 +1,24 @@
 {{- /*
   Image or short looping video (.mp4 / .webm, played muted).
-  Context: dict "src" "alt".
+  Context: dict "src" "alt", and optionally for videos:
+  - "poster": image shown until the video plays.
+  - "pausable": true to add a pause/play button. These videos are started by
+    static/js/script.js rather than `autoplay`, so they stay paused for visitors
+    who ask for reduced motion.
 */ -}}
 {{- $ext := lower (path.Ext .src) -}}
 {{- if in (slice ".mp4" ".webm") $ext -}}
-<video src="{{ .src | relURL }}" autoplay muted loop playsinline aria-label="{{ .alt }}"></video>
+{{- if .pausable -}}
+<div class="media-video">
+  {{- /* #t=0.001 makes Safari show the first frame while the video is paused */}}
+  <video src="{{ .src | relURL }}#t=0.001"{{ with .poster }} poster="{{ . | relURL }}"{{ end }} muted loop playsinline preload="auto" aria-label="{{ .alt }}" data-pausable></video>
+  <button type="button" class="media-video-toggle" aria-label="Play video" hidden>
+    <i class="fa-solid fa-play" aria-hidden="true"></i>
+  </button>
+</div>
+{{- else -}}
+<video src="{{ .src | relURL }}"{{ with .poster }} poster="{{ . | relURL }}"{{ end }} autoplay muted loop playsinline aria-label="{{ .alt }}"></video>
+{{- end -}}
 {{- else -}}
 <img src="{{ .src | relURL }}" alt="{{ .alt }}" loading="lazy">
 {{- end -}}

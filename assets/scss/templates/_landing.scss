@@ -138,6 +138,50 @@ $landing-muted: #5b6472;
       height: 90px;
       background: linear-gradient(rgba($white, 0), $white);
     }
+
+    // A video is shown whole: no height cap, no fade
+    &.is-video {
+      max-height: none;
+
+      &::after {
+        content: none;
+      }
+    }
+  }
+
+  // Video with a pause/play button (layouts/partials/landing/media.html)
+  .media-video {
+    position: relative;
+
+    video {
+      aspect-ratio: 16 / 9;
+      background: $light;
+    }
+  }
+
+  .media-video-toggle {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba($text-color-dark, .7);
+    color: $white;
+    font-size: 14px;
+    opacity: .75;
+    transition: opacity .2s;
+
+    &:hover,
+    &:focus-visible {
+      opacity: 1;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $primary-color;
+      outline-offset: 2px;
+    }
   }
 
   // shorter hero, for pages other than the home page

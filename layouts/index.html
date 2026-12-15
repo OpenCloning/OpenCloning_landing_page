@@ -8,16 +8,17 @@
 <section class="landing-hero">
   <div class="container">
     <div class="row align-items-center">
-      <div class="{{ if .media }}col-lg-7{{ else }}col-lg-9{{ end }}">
+      <div class="{{ if .media }}col-lg-5{{ else }}col-lg-9{{ end }}">
         <h1>{{ .title | markdownify }}</h1>
         <p class="lead">{{ .content | markdownify }}</p>
         {{ partial "landing/buttons.html" (dict "buttons" .buttons) }}
         {{ with .note }}<p class="landing-hero-note">{{ . | markdownify }}</p>{{ end }}
       </div>
       {{ with .media }}
-      <div class="col-lg-5 mt-5 mt-lg-0">
-        <div class="landing-hero-media">
-          {{ partial "landing/media.html" (dict "src" . "alt" $hero.media_alt) }}
+      <div class="col-lg-7 mt-5 mt-lg-0">
+        {{ $isVideo := in (slice ".mp4" ".webm") (lower (path.Ext .)) }}
+        <div class="landing-hero-media{{ if $isVideo }} is-video{{ end }}">
+          {{ partial "landing/media.html" (dict "src" . "alt" $hero.media_alt "poster" $hero.media_poster "pausable" true) }}
         </div>
       </div>
       {{ end }}

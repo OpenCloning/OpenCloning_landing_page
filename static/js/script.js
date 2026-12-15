@@ -44,3 +44,33 @@ window.addEventListener('load', function () {
     });
 
 });
+
+// Videos with a pause/play button (layouts/partials/landing/media.html).
+// They play on their own unless the visitor asks for reduced motion.
+document.addEventListener('DOMContentLoaded', function () {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    document.querySelectorAll('video[data-pausable]').forEach(function (video) {
+        const button = video.parentElement.querySelector('.media-video-toggle');
+        const icon = button.querySelector('i');
+
+        function update() {
+            const playing = !video.paused;
+            icon.className = playing ? 'fa-solid fa-pause' : 'fa-solid fa-play';
+            button.setAttribute('aria-label', playing ? 'Pause video' : 'Play video');
+        }
+
+        video.addEventListener('play', update);
+        video.addEventListener('pause', update);
+        button.addEventListener('click', function () {
+            if (video.paused) { video.play(); } else { video.pause(); }
+        });
+        button.hidden = false;
+
+        if (!reduceMotion) {
+            // Browsers may still refuse; the button then shows "play"
+            video.play().catch(update);
+        }
+        update();
+    });
+});

@@ -21,9 +21,13 @@ hero:
       link: "#opencloningdb"
       style: secondary
   note: "Free, no account needed. Runs in the browser."
-  # Image or short looping video (.mp4/.webm, played muted) of a cloning strategy in the web app.
-  media: "images/cloning_strategy.png"
-  media_alt: "A cloning strategy in the OpenCloning web app: a plasmid from Addgene and a gene from a genome are amplified by PCR and joined by Gibson assembly."
+  # Image or short looping video (.mp4/.webm, played muted, with a pause button) of the web app.
+  # For videos, run `ffmpeg -i in.mp4 -c copy -movflags +faststart out.mp4` so they start playing sooner.
+  media: "video/hero_video.mp4"
+  media_alt: "Designing a cloning strategy in the OpenCloning web app."
+  # Videos only: image shown until the video plays, ideally a frame of the video
+  # (`ffmpeg -ss 1 -i video.mp4 -frames:v 1 poster.jpg`). While empty, the first frame is shown.
+  media_poster: ""
 
 ####################### Used at #########################
 # Only with each organisation's permission. Plain names are fine if logos can't be
