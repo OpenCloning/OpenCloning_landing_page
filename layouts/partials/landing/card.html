@@ -3,7 +3,7 @@
   Context: map with title, content and optionally tag, logo, code, media, highlight, buttons.
   `code` is the path of a code file, relative to the project root or the content folder.
 */ -}}
-<div class="card landing-card h-100{{ if .highlight }} landing-card-highlight{{ end }}">
+<div class="card landing-card h-100{{ if .highlight }} landing-card-highlight{{ end }}" data-umami-context="{{ .title }}">
   <div class="card-body d-flex flex-column">
     {{- with .logo }}
     <img class="landing-card-logo" src="{{ . | relURL }}" alt="">

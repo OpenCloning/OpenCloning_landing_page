@@ -58,7 +58,7 @@
       {{ range $i, $p := .items }}
       {{ $class := printf "landing-panel%s" (cond (eq $i 0) " is-default" "") }}
       {{ if .link }}
-      <a class="{{ $class }}" href="{{ .link | safeURL }}"{{ if hasPrefix .link "http" }} target="_blank" rel="noopener"{{ end }}>
+      <a class="{{ $class }}" href="{{ .link | safeURL }}" data-umami-label="{{ .title }}"{{ if hasPrefix .link "http" }} target="_blank" rel="noopener"{{ end }}>
       {{ else }}
       <div class="{{ $class }}" tabindex="0">
       {{ end }}
@@ -190,7 +190,7 @@
           <p class="landing-product-intro">{{ .content | markdownify }}</p>
           <ul class="landing-options">
             {{ range .options }}
-            <li class="landing-option{{ if .highlight }} is-highlight{{ end }}">
+            <li class="landing-option{{ if .highlight }} is-highlight{{ end }}" data-umami-context="{{ .title }}">
               <div class="option-text">
                 <span class="option-title">{{ .title }}{{ with .tag }} <span class="option-tag">{{ . }}</span>{{ end }}</span>
                 <span class="option-desc">{{ .content | markdownify }}</span>

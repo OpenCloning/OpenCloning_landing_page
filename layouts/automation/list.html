@@ -82,7 +82,7 @@
 <!-- /examples -->
 
 {{ with .Content }}
-<section class="landing-section">
+<section class="landing-section" id="more">
   <div class="container">
     <div class="content">{{ . }}</div>
   </div>
@@ -91,7 +91,7 @@
 
 <!-- call to action -->
 {{ with .Params.call_to_action }}
-<section class="landing-section bg-light">
+<section class="landing-section bg-light" id="call-to-action">
   <div class="container">
     {{ partial "landing/section-header.html" . }}
     {{ partial "landing/buttons.html" (dict "buttons" .buttons) }}
