@@ -1,0 +1,15 @@
+{{/* The value cells of one comparison row. Context: the list of cells; the first is OpenCloning. */}}
+{{ range $i, $cell := . }}
+<td{{ if eq $i 0 }} class="oc"{{ end }}>
+  {{- if eq .mark "yes" -}}
+  <span class="mark-yes" aria-hidden="true">&#10003;</span><span class="sr-only">Yes</span>
+  {{- else if eq .mark "partial" -}}
+  <span class="mark-partial" aria-hidden="true">&#9681;</span><span class="sr-only">Partly</span>
+  {{- else if eq .mark "no" -}}
+  <span class="mark-no" aria-hidden="true">&#10005;</span><span class="sr-only">No</span>
+  {{- else -}}
+  <span class="mark-unk" aria-hidden="true">?</span><span class="sr-only">Unknown</span>
+  {{- end }}
+  {{- with .text }}<span class="sr-only">:</span> <span class="mark-text">{{ . | markdownify }}</span>{{ end -}}
+</td>
+{{ end }}

@@ -793,12 +793,48 @@ $landing-muted: #5b6472;
       color: $text-color-dark;
     }
 
+    // grouped rows: the group name spans its rows, the items sit next to it
+    .compare-group {
+      th.group-label {
+        width: 14%;
+        vertical-align: middle;
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: .05em;
+        color: $landing-muted;
+        background: #f6f8fa;
+        border-right: 1px solid $landing-line;
+      }
+
+      th.group-item {
+        width: 18%;
+        font-weight: 500;
+      }
+
+      th.group-item,
+      td {
+        padding-top: 9px;
+        padding-bottom: 9px;
+      }
+
+      tr:not(:last-child) > th.group-item,
+      tr:not(:last-child) > td {
+        border-bottom-style: dashed;
+      }
+    }
+
     td.oc {
       background: mix($primary-color, $white, 4%);
     }
 
+    .mark-text {
+      color: $landing-muted;
+      font-size: 14px;
+    }
+
     .mark-yes { color: #0a7f66; font-weight: 700; margin-right: 4px; }
-    .mark-no { color: $landing-muted; margin-right: 4px; }
+    .mark-partial { color: #a9640a; font-weight: 700; margin-right: 4px; }
+    .mark-no { color: #7d4a4a; margin-right: 4px; }
     .mark-unk { color: #a9640a; font-weight: 700; margin-right: 4px; }
   }
 }

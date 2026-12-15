@@ -128,13 +128,13 @@ opencloningdb:
       link: "#ways-to-use-db"
       style: primary
 
-####################### Ways to use OpenCloning #########################
+####################### Get started (ways to use OpenCloning) #########################
 # One panel per product, each with its options as compact rows.
 # Each option has a list of links; links with an empty `link` are skipped,
 # and an option with none is shown as "Coming soon".
-ways_to_use:
+getting_started:
   enable: true
-  title: "Ways to use OpenCloning"
+  title: "Get started"
   content: "All OpenCloning software is open source under the MIT licence. Hosting, support and development are offered as services."
   products:
     - title: "OpenCloning"
@@ -145,6 +145,10 @@ ways_to_use:
           links:
             - label: "Open"
               link: "https://app.opencloning.org"
+            - label: "Docs"
+              link: "https://docs.opencloning.org"
+            - label: "Videos"
+              link: "https://www.youtube.com/playlist?list=PLpv3x-ensLZkJToD2E6ejefADmHcUPYSJ"
         - title: "Run it locally"
           content: "Your own instance of the app, with Docker."
           links:
@@ -172,7 +176,7 @@ ways_to_use:
               link: "https://github.com/manulera/OpenCloning"
             - label: "Support"
               link: "https://lablore.bio"
-  footer: "Need a new cloning method or an integration with your ELN or LIMS? [We do custom development](/contact)."
+  footer: "Need a new cloning method or an integration with your ELN or LIMS? [We do custom development](/contact). To hear about new features and releases, [join the mailing list](https://eepurl.com/h9-n71)."
 
 ####################### Integrate and automate #########################
 integrate:
@@ -222,60 +226,73 @@ case_studies:
     #       style: link
 
 ####################### Comparison #########################
-# Every cell marked `unk` (shown as ?) must be checked against the vendor's own current
-# documentation before enabling this section, and the `no` cells deserve a second look.
-# State only what you can point at, keep the wording neutral and update `content` with
-# the date you last checked.
+# Keep the wording neutral, and state only what you can point at.
+# Columns: the first one is highlighted as OpenCloning.
+# Rows: either a single row {feature, cells}, or a group {group, rows: [...]}, shown with
+# the group name in a cell spanning all its rows.
+# Cells: mark is yes, partial, no or unk (shown as ?); text is optional, short markdown.
 comparison:
-  enable: false
+  enable: true
   title: "How OpenCloning compares"
-  content: "Last checked December 2026. Tell us if something here is out of date and we will fix it."
-  # The first column is highlighted as OpenCloning
   columns: ["OpenCloning", "Benchling", "SnapGene"]
   rows:
     - feature: "Open source"
       cells:
-        - { mark: "yes", text: "MIT, all of it" }
-        - { mark: "no", text: "proprietary" }
-        - { mark: "no", text: "proprietary" }
+        - { mark: "yes", text: "MIT licence" }
+        - { mark: "no" }
+        - { mark: "no" }
     - feature: "Free to use"
       cells:
-        - { mark: "yes", text: "web app and self-hosted" }
-        - { mark: "unk", text: "free academic tier, verify terms" }
-        - { mark: "unk", text: "Viewer is free, full app is licensed" }
-    - feature: "Runs on your own infrastructure"
+        - { mark: "yes", text: "managed hosting available" }
+        - { mark: "partial", text: "free academic tier, with limited features" }
+        - { mark: "no", text: "paid licence" }
+    - group: "Cloning"
+      rows:
+        - feature: "PCR"
+          cells: [{ mark: "yes" }, { mark: "yes" }, { mark: "yes" }]
+        - feature: "Restriction-ligation"
+          cells: [{ mark: "yes" }, { mark: "yes" }, { mark: "yes" }]
+        - feature: "Golden Gate"
+          cells: [{ mark: "yes" }, { mark: "yes" }, { mark: "yes" }]
+        - feature: "Gateway"
+          cells: [{ mark: "yes" }, { mark: "no" }, { mark: "yes" }]
+        - feature: "TOPO cloning"
+          cells: [{ mark: "no" }, { mark: "no" }, { mark: "yes" }]
+        - feature: "In vivo assembly"
+          cells: [{ mark: "yes" }, { mark: "no" }, { mark: "no" }]
+    - group: "Genome engineering"
+      rows:
+        - feature: "Homologous recombination"
+          cells: [{ mark: "yes" }, { mark: "no" }, { mark: "no" }]
+        - feature: "CRISPR HDR"
+          cells: [{ mark: "yes" }, { mark: "no" }, { mark: "no" }]
+        - feature: "Phage recombinases"
+          cells: [{ mark: "yes" }, { mark: "no" }, { mark: "no" }]
+        - feature: "Cre-lox"
+          cells: [{ mark: "yes" }, { mark: "no" }, { mark: "no" }]
+    - feature: "Automation"
       cells:
-        - { mark: "yes", text: "self-hosted, or hosted by us" }
-        - { mark: "no", text: "vendor cloud only" }
-        - { mark: "unk", text: "desktop app, no shared server" }
-    - feature: "Designs can be generated from code"
-      cells:
-        - { mark: "yes", text: "Python, same operations as the app" }
-        - { mark: "unk", text: "developer API, check what it covers" }
-        - { mark: "unk", text: "check current scripting options" }
-    - feature: "Designs through an AI assistant"
+        - { mark: "yes", text: "every operation, from Python or the API" }
+        - { mark: "partial", text: "API to retrieve sequences only, no cloning; not in the academic tier" }
+        - { mark: "no" }
+    - feature: "AI assistant"
       cells:
         - { mark: "yes", text: "MCP server" }
-        - { mark: "unk", text: "" }
-        - { mark: "unk", text: "" }
-    - feature: "Genome engineering as a recorded step"
+        - { mark: "yes" }
+        - { mark: "no" }
+    - feature: "Sequence provenance"
       cells:
-        - { mark: "yes", text: "homologous recombination, CRISPR HDR, Cre-lox" }
-        - { mark: "unk", text: "" }
-        - { mark: "unk", text: "" }
-    - feature: "Record runs from source sequence to strain"
+        - { mark: "yes", text: "in the file or the database, open data model" }
+        - { mark: "partial", text: "in the database, assemblies only (not PCR); through the API only, not in an open data model" }
+        - { mark: "partial", text: "within the file, proprietary format" }
+    - feature: "Strains"
       cells:
-        - { mark: "yes", text: "one chain, strains included" }
-        - { mark: "unk", text: "" }
-        - { mark: "unk", text: "" }
-    - feature: "Open, documented data model"
+        - { mark: "yes", text: "full traceability, from sequences to strains" }
+        - { mark: "no" }
+        - { mark: "no" }
+    - feature: "Sequencing data linked to sequences in the database"
       cells:
-        - { mark: "yes", text: "LinkML, JSON export" }
-        - { mark: "unk", text: "" }
-        - { mark: "unk", text: "" }
-    - feature: "Price"
-      cells:
-        - { mark: "yes", text: "software free; hosting and support priced per team" }
-        - { mark: "unk", text: "quote" }
-        - { mark: "unk", text: "per-seat licence" }
+        - { mark: "yes" }
+        - { mark: "no" }
+        - { mark: "no" }
 ---

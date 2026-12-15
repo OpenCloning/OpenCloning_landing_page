@@ -109,7 +109,8 @@ a.post-title {
     font-weight: 600;
   }
 
-  a {
+  // links, not buttons (they have their own colours)
+  a:not(.btn) {
     color: $text-color;
     border-bottom: 1px dotted $border-color;
 
@@ -395,6 +396,7 @@ a.post-title {
   }
 }
 
-.content p a {
+// Links in running text, not buttons (they have their own colours)
+.content p a:not(.btn) {
   color: $primary-color;
 }

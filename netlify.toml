@@ -6,3 +6,15 @@ command = "hugo --gc --minify"
 HUGO_VERSION = "0.147.8"
 
 
+
+# The Getting Started page is now the "Get started" section of the home page.
+[[redirects]]
+from = "/getting-started"
+to = "/#getting-started"
+status = 301
+
+# The People page was removed.
+[[redirects]]
+from = "/people"
+to = "/"
+status = 301

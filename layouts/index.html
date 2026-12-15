@@ -175,10 +175,10 @@
 {{ end }}
 <!-- /opencloningdb -->
 
-<!-- ways to use -->
-{{ with .Params.ways_to_use }}
+<!-- get started (ways to use) -->
+{{ with .Params.getting_started }}
 {{ if .enable }}
-<section class="landing-section" id="ways-to-use">
+<section class="landing-section" id="getting-started">
   <div class="container">
     {{ partial "landing/section-header.html" . }}
     <div class="row">
@@ -216,7 +216,7 @@
 </section>
 {{ end }}
 {{ end }}
-<!-- /ways to use -->
+<!-- /get started -->
 
 <!-- integrate and automate -->
 {{ with .Params.integrate }}
@@ -262,30 +262,34 @@
       <table class="landing-compare">
         <thead>
           <tr>
-            <th scope="col"><span class="sr-only">Feature</span></th>
+            <th scope="col" colspan="2"><span class="sr-only">Feature</span></th>
             {{ range $i, $col := .columns }}
             <th scope="col"{{ if eq $i 0 }} class="oc"{{ end }}>{{ $col }}</th>
             {{ end }}
           </tr>
         </thead>
-        <tbody>
-          {{ range .rows }}
+        {{/* Each top-level row is its own tbody, so a group's rows share one. */}}
+        {{ range .rows }}
+        {{ if .group }}
+        {{ $group := . }}
+        <tbody class="compare-group">
+          {{ range $j, $row := .rows }}
           <tr>
-            <th scope="row">{{ .feature }}</th>
-            {{ range $i, $cell := .cells }}
-            <td{{ if eq $i 0 }} class="oc"{{ end }}>
-              {{- if eq .mark "yes" -}}
-              <span class="mark-yes" aria-hidden="true">&#10003;</span><span class="sr-only">Yes:</span>
-              {{- else if eq .mark "no" -}}
-              <span class="mark-no" aria-hidden="true">&ndash;</span><span class="sr-only">No:</span>
-              {{- else -}}
-              <span class="mark-unk" aria-hidden="true">?</span><span class="sr-only">Unknown:</span>
-              {{- end }} {{ .text | markdownify -}}
-            </td>
-            {{ end }}
+            {{ if eq $j 0 }}<th scope="rowgroup" rowspan="{{ len $group.rows }}" class="group-label">{{ $group.group }}</th>{{ end }}
+            <th scope="row" class="group-item">{{ $row.feature }}</th>
+            {{ partial "landing/compare-cells.html" $row.cells }}
           </tr>
           {{ end }}
         </tbody>
+        {{ else }}
+        <tbody>
+          <tr>
+            <th scope="row" colspan="2">{{ .feature }}</th>
+            {{ partial "landing/compare-cells.html" .cells }}
+          </tr>
+        </tbody>
+        {{ end }}
+        {{ end }}
       </table>
     </div>
   </div>
