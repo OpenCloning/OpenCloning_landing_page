@@ -1,0 +1,963 @@
+// Home page (layouts/index.html). Everything is scoped under .landing,
+// and builds on the theme variables and Bootstrap grid / cards.
+
+$landing-line: #d9dee5;
+$landing-muted: #5b6472;
+
+.landing {
+
+  // sections ---------------------------------------------------------------
+  .landing-section {
+    padding: 64px 0;
+    border-top: 1px solid $border-color;
+
+    @include tablet {
+      padding: 48px 0;
+    }
+
+    h2 {
+      margin-bottom: 12px;
+    }
+  }
+
+  // Backgrounds alternate white / light over the sections that are shown, so
+  // hiding or removing one keeps the pattern. The hero is the first <section>,
+  // so the first section after it is white.
+  > .landing-section:nth-of-type(odd) {
+    background-color: $light;
+  }
+
+  .landing-sub {
+    color: $text-color;
+    font-size: 17px;
+    max-width: 760px;
+    margin-bottom: 28px;
+
+    a {
+      color: $primary-color;
+    }
+  }
+
+  // buttons ----------------------------------------------------------------
+  .btn {
+    text-transform: none;
+  }
+
+  .btn-outline-primary {
+    color: $primary-color;
+  }
+
+  .btn-link {
+    font-weight: 600;
+  }
+
+  .landing-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 20px;
+    margin-top: 8px;
+  }
+
+  // hero -------------------------------------------------------------------
+  .landing-hero {
+    background-color: $primary-color;
+    color: $white;
+    padding: 40px 0 72px;
+
+    h1 {
+      color: $white;
+      margin-bottom: 20px;
+    }
+
+    .lead {
+      color: rgba($white, .92);
+      font-size: 1.2rem;
+      font-weight: 400;
+      line-height: 1.65;
+      margin-bottom: 28px;
+    }
+
+    .landing-buttons {
+      gap: 16px 24px;
+    }
+
+    // inverted buttons on the blue background
+    .btn-primary,
+    .btn-primary:hover,
+    .btn-primary:active,
+    .btn-primary:focus {
+      background-color: $white !important;
+      color: $primary-color;
+    }
+
+    .btn-outline-primary {
+      color: $white;
+
+      &::before {
+        border-color: $white;
+      }
+
+      &:hover,
+      &:active,
+      &:focus {
+        color: $white;
+      }
+    }
+  }
+
+  .landing-hero-note {
+    color: rgba($white, .8);
+    font-size: 15px;
+    margin: 16px 0 0;
+  }
+
+  // Screenshot in a frame, cut off with a fade at the bottom
+  .landing-hero-media {
+    position: relative;
+    max-height: 460px;
+    overflow: hidden;
+    background: $white;
+    border-radius: 10px;
+    padding: 12px;
+    box-shadow: 0 1rem 2.5rem rgba(0, 0, 0, .25);
+
+    img,
+    video {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 90px;
+      background: linear-gradient(rgba($white, 0), $white);
+    }
+
+    // A video is shown whole: no height cap, no fade
+    &.is-video {
+      max-height: none;
+
+      &::after {
+        content: none;
+      }
+    }
+  }
+
+  // Video with a pause/play button (layouts/partials/landing/media.html)
+  .media-video {
+    position: relative;
+
+    video {
+      aspect-ratio: 16 / 9;
+      background: $light;
+    }
+  }
+
+  .media-video-toggle {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba($text-color-dark, .7);
+    color: $white;
+    font-size: 14px;
+    opacity: .75;
+    transition: opacity .2s;
+
+    &:hover,
+    &:focus-visible {
+      opacity: 1;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $primary-color;
+      outline-offset: 2px;
+    }
+  }
+
+  // shorter hero, for pages other than the home page
+  .landing-hero-sm {
+    padding: 32px 0 48px;
+
+    h1 {
+      font-size: 2.6rem;
+
+      @include tablet {
+        font-size: 2rem;
+      }
+    }
+
+    .lead {
+      font-size: 1.15rem;
+      max-width: 820px;
+    }
+  }
+
+  // code samples: scroll sideways rather than wrapping or being cut off
+  pre {
+    overflow-x: auto;
+    white-space: pre;
+    font-size: 13px;
+    line-height: 1.6;
+    border-radius: 8px;
+    padding: 18px 20px;
+
+    @include tablet {
+      font-size: 11.5px;
+    }
+  }
+
+  .landing-install {
+    margin: 28px 0 0;
+
+    code {
+      display: inline-block;
+      background: mix($primary-color, $white, 7%);
+      border: 1px solid mix($primary-color, $white, 20%);
+      border-radius: 6px;
+      padding: 10px 16px;
+      font-size: 15px;
+      color: $text-color-dark;
+    }
+  }
+
+  .landing-codeblock {
+    max-width: 800px;
+    margin-top: 20px;
+  }
+
+  // inline code in body text (pre > code is left to the syntax highlighter)
+  p > code,
+  li > code {
+    background: mix($primary-color, $white, 7%);
+    border-radius: 4px;
+    padding: 1px 6px;
+    font-size: .92em;
+    color: $text-color-dark;
+  }
+
+  .landing-prose {
+    max-width: 640px;
+
+    p {
+      margin-bottom: 16px;
+    }
+
+    a {
+      color: $primary-color;
+    }
+  }
+
+  .landing-prose-wide {
+    max-width: 800px;
+  }
+
+  .landing-caption {
+    font-size: 14px;
+    color: $landing-muted;
+    margin-top: 12px;
+  }
+
+  .landing-card-icon {
+    display: block;
+    font-size: 26px;
+    color: $primary-color;
+    margin-bottom: 14px;
+  }
+
+  .landing-media-frame {
+    border: 1px solid $landing-line;
+    border-radius: 10px;
+    overflow: hidden;
+    background: $white;
+
+    img,
+    video {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+  }
+
+  // cards ------------------------------------------------------------------
+  .landing-card {
+    border: 1px solid $landing-line;
+    border-radius: 10px;
+
+    .card-body {
+      padding: 18px;
+    }
+
+    h3 {
+      font-size: 17px;
+      color: $text-color-dark;
+      margin-bottom: 8px;
+    }
+
+    p {
+      font-size: 15px;
+      margin-bottom: 14px;
+    }
+
+    pre {
+      font-size: 12.5px;
+      border-radius: 6px;
+      margin: 0 0 16px;
+      max-height: 340px;
+    }
+
+    .btn {
+      white-space: normal;
+      padding: 10px 22px;
+    }
+  }
+
+  .landing-card-highlight {
+    border: 2px solid $primary-color;
+  }
+
+  // opencloningdb: short points with icons ----------------------------------
+  .landing-points {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 20px;
+    display: grid;
+    gap: 18px;
+
+    &.is-row {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+
+      @include desktop {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+    }
+
+    li {
+      display: flex;
+      gap: 14px;
+      font-size: 15px;
+      line-height: 1.55;
+    }
+
+    i {
+      font-size: 20px;
+      color: $primary-color;
+      margin-top: 2px;
+    }
+
+    strong {
+      color: $text-color-dark;
+    }
+
+    p {
+      display: inline;
+      margin: 0;
+    }
+  }
+
+  // ways to use: one panel per product, options as rows -----------------------
+  .landing-product {
+    background: $white;
+    border: 1px solid $landing-line;
+    border-radius: 10px;
+    padding: 22px 22px 10px;
+
+    h3 {
+      font-size: 20px;
+      color: $text-color-dark;
+      margin-bottom: 6px;
+    }
+  }
+
+  .landing-product-intro {
+    font-size: 15px;
+    margin-bottom: 12px;
+  }
+
+  .landing-options {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .landing-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 10px;
+    margin: 0 -10px;
+    border-top: 1px solid $landing-line;
+    border-radius: 6px;
+
+    &.is-highlight {
+      background: mix($primary-color, $white, 6%);
+      border-top-color: transparent;
+
+      + .landing-option {
+        border-top-color: transparent;
+      }
+    }
+  }
+
+  .option-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.45;
+  }
+
+  .option-title {
+    font-weight: 600;
+    color: $text-color-dark;
+  }
+
+  .option-desc {
+    font-size: 14px;
+    color: $landing-muted;
+  }
+
+  .option-links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    flex-shrink: 0;
+    gap: 2px;
+  }
+
+  .option-link,
+  .option-soon {
+    flex-shrink: 0;
+    font-size: 15px;
+    white-space: nowrap;
+  }
+
+  .option-soon {
+    font-size: 13px;
+    color: $landing-muted;
+    font-style: italic;
+  }
+
+  .landing-ways-footer {
+    font-size: 15px;
+    margin: 8px 0 0;
+
+    a {
+      color: $primary-color;
+      font-weight: 600;
+    }
+  }
+
+  .landing-tag {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: $landing-muted;
+    margin-bottom: 6px;
+  }
+
+  .landing-card-logo {
+    max-height: 48px;
+    max-width: 160px;
+    margin-bottom: 16px;
+  }
+
+  .landing-card-media {
+    margin-bottom: 16px;
+
+    img,
+    video {
+      display: block;
+      width: 100%;
+      border-radius: 6px;
+      border: 1px solid $landing-line;
+    }
+  }
+
+  // used at ----------------------------------------------------------------
+  .landing-logos {
+    padding: 32px 0;
+  }
+
+  .landing-logo-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 40px;
+  }
+
+  .landing-logo {
+    color: $text-color-dark;
+    font-weight: 600;
+
+    img {
+      max-height: 48px;
+      max-width: 160px;
+    }
+  }
+
+  // interfaces: expanding panels -------------------------------------------
+  .landing-panels {
+    display: flex;
+    height: 460px;
+    border: 1px solid $landing-line;
+    border-radius: 12px;
+    overflow: hidden;
+    background: $white;
+    box-shadow: 0 .75rem 2rem rgba(0, 0, 0, .07);
+  }
+
+  .landing-panel {
+    position: relative;
+    display: block;
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+    color: inherit;
+    transition: flex-grow .45s ease;
+
+    & + .landing-panel {
+      border-left: 1px solid $landing-line;
+    }
+
+    &:hover {
+      color: inherit;
+    }
+
+    &:focus-visible {
+      outline: 3px solid $primary-color;
+      outline-offset: -3px;
+    }
+  }
+
+  // Expanded: the hovered / focused panel, or the default one when none is
+  .landing-panel:hover,
+  .landing-panel:focus-visible,
+  .landing-panels:not(:hover):not(:has(:focus-visible)) .landing-panel.is-default {
+    flex-grow: 2.6;
+
+    .panel-view {
+      opacity: 1;
+    }
+
+    .panel-caption {
+      max-height: 4.5em;
+      opacity: 1;
+    }
+  }
+
+  .panel-view {
+    position: absolute;
+    inset: 0;
+    background: #f4f6f9;
+    opacity: .8;
+    transition: opacity .45s ease;
+
+    img,
+    video {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: var(--focus, top left);
+    }
+
+    pre {
+      height: 100%;
+      margin: 0;
+      padding: 20px 22px;
+      border-radius: 0;
+      overflow: hidden;
+      font-size: 12.5px;
+      white-space: pre;
+    }
+  }
+
+  .panel-icon {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-bottom: 60px;
+    font-size: 72px;
+    color: mix($primary-color, $white, 35%);
+    background: mix($primary-color, $white, 6%);
+  }
+
+  .panel-label {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px 20px;
+    background: $white;
+    border-top: 1px solid $landing-line;
+
+    > i {
+      font-size: 20px;
+      color: $primary-color;
+      margin-top: 1px;
+    }
+  }
+
+  .panel-title {
+    display: block;
+    font-size: 17px;
+    font-weight: 700;
+    color: $text-color-dark;
+    white-space: nowrap;
+  }
+
+  .panel-caption {
+    display: block;
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    font-size: 14px;
+    line-height: 1.5;
+    color: $text-color;
+    transition: max-height .45s ease, opacity .3s ease;
+  }
+
+  // On small screens there is no hover: stack the panels, all fully shown
+  @include tablet {
+    .landing-panels {
+      flex-direction: column;
+      height: auto;
+    }
+
+    .landing-panel {
+      flex: none !important;
+      height: 300px;
+
+      & + .landing-panel {
+        border-left: 0;
+        border-top: 1px solid $landing-line;
+      }
+    }
+
+    .panel-view {
+      opacity: 1;
+    }
+
+    .panel-caption {
+      max-height: none;
+      opacity: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .landing-panel,
+    .panel-view,
+    .panel-caption {
+      transition: none;
+    }
+  }
+
+  // legend keys in the worked example intro --------------------------------
+  .key {
+    font-weight: 600;
+    white-space: nowrap;
+
+    &::before {
+      content: "";
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      margin-right: 6px;
+      background: currentColor;
+    }
+  }
+
+  .k-seq { color: $primary-color; }
+  .k-primer { color: #0a7f66; }
+  .k-strain { color: #a9640a; }
+  .k-data { color: #7544c7; }
+
+  // worked example diagram -------------------------------------------------
+  #example {
+    padding-bottom: 40px;
+  }
+
+  .landing-diagram {
+    overflow-x: auto;
+
+    svg {
+      display: block;
+      width: 100%;
+      min-width: 880px;
+      height: auto;
+    }
+
+    text { font-family: inherit; }
+    .nt { font-size: 12.5px; font-weight: 600; fill: $text-color-dark; }
+    .ns { font-size: 11px; fill: $landing-muted; }
+    .nf { font-size: 11.5px; font-weight: 600; fill: $text-color-dark; }
+    .el { font-size: 10.5px; fill: $landing-muted; }
+    .bl { font-size: 10.5px; fill: $landing-muted; letter-spacing: .07em; text-transform: uppercase; }
+    .boxrect { fill: #fbfcfe; stroke: #c7cfda; stroke-width: 1.4; stroke-dasharray: 6 5; }
+    .node { stroke-width: 1.5; }
+    .node.strong { stroke-width: 2.4; }
+    .n-seq { fill: mix($primary-color, $white, 6%); stroke: $primary-color; }
+    .n-primer { fill: #ecf7f3; stroke: #0a7f66; }
+    .n-strain { fill: #fdf4e7; stroke: #a9640a; }
+    .n-data { fill: #f5effc; stroke: #7544c7; }
+    .ficon { fill: $white; stroke: #7544c7; stroke-width: 1.3; }
+    .ficon-fold { fill: none; stroke: #7544c7; stroke-width: 1.3; }
+    .op { fill: #eef0f3; stroke: #c2cad5; stroke-width: 1.4; }
+    .opt { font-size: 12px; font-weight: 600; fill: #49525f; }
+    .ops { font-size: 10px; fill: #6c7686; }
+    .edge { fill: none; stroke: #8d97a5; stroke-width: 1.6; }
+  }
+
+  // worked example header, with the live example button --------------------
+  .landing-example-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px 32px;
+
+    .btn {
+      flex-shrink: 0;
+      margin-bottom: 28px;
+    }
+
+    @include tablet {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+
+  // how it fits together ---------------------------------------------------
+  .landing-flow {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr auto 1fr;
+    gap: 20px;
+    align-items: center;
+
+    @include desktop {
+      grid-template-columns: 1fr;
+
+      .flow-arrow {
+        transform: rotate(90deg);
+        justify-self: center;
+      }
+    }
+  }
+
+  .flow-col {
+    display: grid;
+    gap: 10px;
+  }
+
+  .flow-label {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: $landing-muted;
+  }
+
+  .flow-box {
+    background: $white;
+    border: 1px solid $landing-line;
+    border-radius: 8px;
+    padding: 11px 16px;
+    color: $text-color-dark;
+    line-height: 1.5;
+
+    i {
+      color: $primary-color;
+      margin-right: 10px;
+    }
+  }
+
+  .flow-core {
+    border: 2px solid $primary-color;
+    padding: 20px;
+    color: $text-color;
+
+    strong {
+      color: $text-color-dark;
+    }
+  }
+
+  .flow-arrow {
+    font-size: 22px;
+    color: #8d97a5;
+  }
+
+  // comparison table -------------------------------------------------------
+  .landing-compare {
+    width: 100%;
+    min-width: 720px;
+    border-collapse: collapse;
+    font-size: 15px;
+
+    th,
+    td {
+      text-align: left;
+      padding: 13px 16px;
+      border-bottom: 1px solid $landing-line;
+      vertical-align: top;
+    }
+
+    thead th {
+      font-size: 12.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: $landing-muted;
+      border-bottom-width: 2px;
+
+      &.oc {
+        color: $primary-color;
+      }
+    }
+
+    tbody th {
+      font-weight: 600;
+      width: 32%;
+      color: $text-color-dark;
+    }
+
+    // grouped rows: the group name spans its rows, the items sit next to it
+    .compare-group {
+      th.group-label {
+        width: 14%;
+        vertical-align: middle;
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: .05em;
+        color: $landing-muted;
+        background: #f6f8fa;
+        border-right: 1px solid $landing-line;
+      }
+
+      th.group-item {
+        width: 18%;
+        font-weight: 500;
+      }
+
+      th.group-item,
+      td {
+        padding-top: 9px;
+        padding-bottom: 9px;
+      }
+
+      tr:not(:last-child) > th.group-item,
+      tr:not(:last-child) > td {
+        border-bottom-style: dashed;
+      }
+    }
+
+    td.oc {
+      background: mix($primary-color, $white, 4%);
+    }
+
+    .mark-text {
+      color: $landing-muted;
+      font-size: 14px;
+    }
+
+    .mark-yes { color: #0a7f66; font-weight: 700; margin-right: 4px; }
+    .mark-partial { color: #a9640a; font-weight: 700; margin-right: 4px; }
+    .mark-no { color: #7d4a4a; margin-right: 4px; }
+    .mark-unk { color: #a9640a; font-weight: 700; margin-right: 4px; }
+  }
+
+  // faq ----------------------------------------------------------------------
+  // Native <details>, so the answers are in the HTML even while collapsed.
+  .landing-faq {
+    max-width: 860px;
+    margin-bottom: 20px;
+  }
+
+  .faq-item {
+    border-bottom: 1px solid $landing-line;
+
+    &:first-child {
+      border-top: 1px solid $landing-line;
+    }
+
+    summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 0;
+      cursor: pointer;
+      list-style: none;
+
+      &::-webkit-details-marker {
+        display: none;
+      }
+
+      &::after {
+        content: "+";
+        flex-shrink: 0;
+        font-size: 26px;
+        line-height: 1;
+        color: $primary-color;
+        transition: transform .2s ease;
+      }
+
+      &:focus-visible {
+        outline: 2px solid $primary-color;
+        outline-offset: 2px;
+      }
+
+      h3 {
+        font-size: 18px;
+        margin: 0;
+      }
+    }
+
+    &[open] summary::after {
+      transform: rotate(45deg);
+    }
+  }
+
+  .faq-answer {
+    padding-bottom: 18px;
+    font-size: 16px;
+    color: $text-color;
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    a {
+      color: $primary-color;
+      font-weight: 600;
+    }
+  }
+}
+
+// site footer (layouts/partials/footer.html) ------------------------------
+.site-footer {
+  padding: 32px 0;
+  border-top: 1px solid $border-color;
+  font-size: 15px;
+  color: $text-color;
+
+  a {
+    color: $primary-color;
+  }
+}

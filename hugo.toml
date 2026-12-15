@@ -6,6 +6,11 @@ theme = "bigspring-light"
 # paginate = 3
 # post excerpt
 summaryLength = 15
+# robots.txt from layouts/robots.txt (points crawlers to the sitemap)
+enableRobotsTXT = true
+# No tags or categories: without this, Hugo makes empty /tags/ and /categories/ pages
+# and lists them in the sitemap.
+disableKinds = ["taxonomy", "term"]
 
 # unsafe html
 [markup.goldmark.renderer]
@@ -14,57 +19,66 @@ unsafe = true
 theme = "bigspring-light"
 
 [menu]
+# Main navigation. The first three point to sections of the home page.
 [[menu.main]]
-identifier = "Home"
-name = "Home"
-title = "Home"
-url = "/"
+name = "For teams"
+url = "/#opencloningdb"
 weight = 1
 
 [[menu.main]]
-identifier = "Getting Started"
-name = "Getting Started"
-title = "Getting Started"
-url = "getting-started/"
+name = "Getting started"
+url = "/#getting-started"
 weight = 2
 
 [[menu.main]]
-identifier = "People"
-name = "People"
-title = "People"
-url = "people/"
+name = "Developers"
+url = "/#integrate"
 weight = 3
 
 [[menu.main]]
-identifier = "Success stories"
-name = "Success stories"
-title = "Success stories"
-url = "success-stories/"
+name = "Automation"
+url = "automation/"
 weight = 4
 
 [[menu.main]]
-identifier = "Contact"
-name = "Contact"
-title = "Contact"
-url = "contact/"
+name = "Changelog"
+url = "changelog/"
 weight = 5
 
 [[menu.main]]
-identifier = "Changelog"
-name = "Changelog"
-title = "Changelog"
-url = "changelog/"
+name = "Contact"
+url = "contact/"
 weight = 6
+
+# Footer links (layouts/partials/footer.html)
+[[menu.footer]]
+name = "Changelog"
+url = "changelog/"
+weight = 1
+
+[[menu.footer]]
+name = "Contact"
+url = "contact/"
+weight = 2
+
+[[menu.footer]]
+name = "GitHub"
+url = "https://github.com/manulera/OpenCloning"
+weight = 3
 
 #################### default parameters ################################
 [params]
 # logo = "images/logo.png"
 # logo_width = "200px"
 # OpenGraph / Twitter Card metadata
-description = "An Open-Source web application for DNA engineering"
+description = "Open-source platform to plan, automate and document cloning and genome engineering, from primers and plasmids to strains."
 author = "Manuel Lera-Ramirez"
 favicon = "images/web/favicon.ico"
-# image = "images/logo.png" # this image will be used as fallback if a page has no image of its own
+# Link preview image, used when a page has no `image` of its own. Best as a 1200x630 PNG/JPG
+# (wide images get the large preview card); SVG is not supported by most sites.
+image = "images/web/og_image.png"
+# Shown at the end of the footer (markdown)
+footer_content = "Managed hosting by [LabLore](https://lablore.bio)"
 
 [params.variables]
 # Blue combination

@@ -203,7 +203,8 @@ textarea.form-control {
   border: 0;
   width: 90px;
   height: 90px;
-  @media (max-width: 990px) {
+  // hidden on narrower screens so it does not cover the navigation links
+  @media (max-width: 1599px) {
     display: none;
   }
   

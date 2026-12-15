@@ -1,6 +1,10 @@
 .navigation {
   background-color: $primary-color !important;
-  font-size: 1.4em;
+  font-size: 1.2em;
+
+  @media (max-width: 1599px) {
+    font-size: 1em;
+  }
 }
 
 
@@ -19,7 +23,7 @@ header nav.navbar {
 }
 
 .navbar a.navbar-brand {
-  font-size: 1.4em;
+  font-size: 1.6em;
   color: $white;
 
   &:hover {
@@ -33,12 +37,17 @@ header nav.navbar {
   .nav-link {
     text-transform: capitalize;
     font-weight: 700;
+    white-space: nowrap;
   }
 }
 
 ul.navbar-nav {
-  
-  padding-right: 40px;
+  // keep the links clear of the GitHub corner (#github-corner-svg)
+  padding-right: 100px;
+
+  @media (max-width: 1599px) {
+    padding-right: 0;
+  }
 }
 
 .navbar-light .navbar-nav .nav-link {
@@ -49,10 +58,14 @@ ul.navbar-nav {
   }
 }
 
-.navbar-expand-lg .navbar-nav .nav-link {
-  padding: 20px;
+.navbar-expand-xl .navbar-nav .nav-link {
+  padding: 20px 14px;
 
-  @include desktop {
+  @media (max-width: 1599px) {
+    padding: 20px 8px;
+  }
+
+  @media (max-width: 1199px) {
     padding: 10px;
   }
 }

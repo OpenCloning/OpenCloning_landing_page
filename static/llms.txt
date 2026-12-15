@@ -1,0 +1,78 @@
+# OpenCloning
+
+> Open-source software for cloning and genome engineering: plan one construct in a few clicks, or automate and capture how your team builds hundreds. OpenCloning records how every sequence, primer and strain in a design was made. OpenCloningDB keeps that record for a whole team's collection.
+
+There are two products, both open source under the MIT licence:
+
+- **OpenCloning**, the cloning app: design strategies and save them as files. Free, no account needed, runs in the browser.
+- **OpenCloningDB**, for teams: the app plus a shared database of the team's sequences, primers and strains, each stored with the step that made it. Hosted by LabLore, or self-hosted.
+
+## Use it the way you work
+
+The same cloning operations are available in three ways, and all three produce the same record:
+
+- [Browser](https://app.opencloning.org): design visually in the web app. No installation, no account.
+- [Python](https://opencloning.org/automation/): automate cloning strategies in scripts or notebooks (`pip install opencloning`, built on pydna), and open the result in the web app.
+- [AI assistant (MCP server)](https://mcp.opencloning.org): describe the cloning you want to an assistant that supports the Model Context Protocol; it builds the strategy with OpenCloning's operations and returns a file that opens in the web app.
+
+Supported methods: PCR, restriction-ligation, Golden Gate, Gibson / In-Fusion / NEBuilder, Gateway, in vivo assembly, and for genome engineering homologous recombination, CRISPR HDR, phage recombinases and Cre-lox. Sequences can be imported from repositories such as Addgene and NCBI.
+
+## A complete record
+
+OpenCloning records the provenance of all the sequences, primers and strains in a design: the operation and the inputs that produced each one. Sequencing data can be linked to validate the result.
+
+- [Live example](https://app.opencloning.org/?source=example&example=homologous_recombination.json): a complete strategy, open in the web app
+
+Underneath is one open data model, defined with LinkML so other software can read and validate it. A design made in the browser, in Python or through an AI assistant is the same record, and OpenCloningDB stores it in that form too.
+
+- [Data model on GitHub](https://github.com/OpenCloning/OpenCloning_LinkML)
+
+## OpenCloningDB: your whole collection, connected
+
+The same provenance model, for a team's sequences, primers and strains:
+
+- **Trace anything.** Follow a strain back to the plasmids and primers it came from, or find everything made from a plasmid.
+- **One shared collection.** Searchable by the whole team, instead of files spread across people's drives.
+- **Evidence attached.** Sequencing results kept with the construct or strain they validate.
+
+Ways to get it:
+
+- [Hosted by LabLore](https://lablore.bio): setup, updates, backups, accounts and onboarding, with support. Quarterly payment is available for grant-funded work.
+- [Self-hosted](https://github.com/manulera/OpenCloning): on your own servers, with Docker. Support contracts are available from [LabLore](https://lablore.bio).
+- [Contact](https://opencloning.org/contact/): questions, a call, new cloning methods or integrations with your ELN or LIMS (custom development).
+
+## Get started with the app
+
+- [Web app](https://app.opencloning.org): in your browser, nothing to install
+- [Documentation](https://docs.opencloning.org)
+- [Video tutorials](https://www.youtube.com/playlist?list=PLpv3x-ensLZkJToD2E6ejefADmHcUPYSJ)
+- [Run it locally](https://docs.opencloning.org/running_your_own_instance/): your own instance of the app, with Docker
+
+## How OpenCloning compares
+
+Compared with Benchling and SnapGene, as described on https://opencloning.org/#comparison:
+
+- OpenCloning is open source (MIT) and free to use; Benchling has a free academic tier with limited features, and SnapGene needs a paid licence.
+- Homologous recombination, CRISPR HDR, phage recombinases, Cre-lox and in vivo assembly are supported by OpenCloning, not by Benchling or SnapGene.
+- Every OpenCloning operation can be automated from Python or the API.
+- Provenance is kept for every sequence, in the file or the database, in an open data model, and extends from sequences to strains.
+- Sequencing data can be linked to sequences in the database.
+
+## Frequently asked questions
+
+**What is the difference between OpenCloning and OpenCloningDB?**
+Both are free and open source. OpenCloning is the cloning app: you design strategies and save them as files, and you can use it right away in your browser, with no account. OpenCloningDB is the app plus a shared database for your team, where every sequence, primer and strain is stored with the step that made it, so the whole collection is connected and searchable. Because it is a database, it needs a server: you can host it yourself, or LabLore can host it for you as a paid service.
+
+**What is the fastest way to get started with OpenCloningDB?**
+Let LabLore host it for you: they set it up, create your team's accounts and help you get going, and the first month is free. [Contact LabLore](https://opencloning.org/contact/) to start your free trial. OpenCloningDB is open source, so you are never locked in: you can always take your data and run your own instance.
+
+**Who owns the data, and where is it stored?**
+Your data is always yours. The OpenCloning web app at app.opencloning.org does not store anything: your sequences live in your browser and in the files you save. When LabLore hosts OpenCloningDB for you, how your data is stored and handled is set out in a hosting agreement, and you can take your data with you at any time. If you host it yourself, it stays on your own servers.
+
+**Can we import our existing collection?**
+Yes. LabLore can help you automate the migration of your sequences, primers and strains into OpenCloningDB, whether they are in scattered records, such as spreadsheets and files on people's drives, or in SnapGene or Benchling. [Contact LabLore](https://opencloning.org/contact/) to talk about your collection.
+
+## Optional
+
+- [Changelog](https://opencloning.org/changelog/)
+- [Mailing list](https://eepurl.com/h9-n71): new features and releases

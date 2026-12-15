@@ -1,0 +1,11 @@
+<footer class="site-footer">
+  <div class="container">
+    {{ site.Title }}
+    {{- range site.Menus.footer }}
+    &middot; <a href="{{ .URL | relLangURL }}"{{ if hasPrefix .URL "http" }} target="_blank" rel="noopener"{{ end }}>{{ .Name }}</a>
+    {{- end }}
+    {{- with site.Params.footer_content }}
+    &middot; {{ . | markdownify }}
+    {{- end }}
+  </div>
+</footer>

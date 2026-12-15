@@ -1,0 +1,104 @@
+{{ define "main" }}
+{{/* Automation page. All the content is in the front matter of content/automation/_index.md */}}
+<div class="landing">
+
+<!-- hero -->
+<section class="landing-hero landing-hero-sm">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-9">
+        <h1>{{ .Title | markdownify }}</h1>
+        {{ with .Params.hero }}
+        <p class="lead">{{ .content | markdownify }}</p>
+        {{ partial "landing/buttons.html" (dict "buttons" .buttons) }}
+        {{ end }}
+      </div>
+    </div>
+  </div>
+</section>
+<!-- /hero -->
+
+<!-- built on pydna -->
+{{ with .Params.pydna }}
+<section class="landing-section" id="pydna">
+  <div class="container">
+    <h2>{{ .title | markdownify }}</h2>
+    <div class="landing-prose landing-prose-wide">{{ .content | markdownify }}</div>
+    {{ partial "landing/buttons.html" (dict "buttons" .buttons) }}
+    {{ with .install }}
+    <p class="landing-install"><code>{{ . }}</code></p>
+    {{ end }}
+    {{ with .code }}
+    <div class="landing-codeblock">
+      {{ $lang := index (dict ".py" "python" ".json" "json") (path.Ext .) | default "" }}
+      <pre class="language-{{ $lang }}"><code class="language-{{ $lang }}">{{ readFile . }}</code></pre>
+      {{ with $.Params.pydna.code_caption }}<p class="landing-caption">{{ . | markdownify }}</p>{{ end }}
+    </div>
+    {{ end }}
+  </div>
+</section>
+{{ end }}
+<!-- /built on pydna -->
+
+<!-- what you can automate -->
+{{ with .Params.features }}
+<section class="landing-section bg-light" id="features">
+  {{ with .title }}<div class="container"><h2 class="mb-4">{{ . | markdownify }}</h2></div>{{ end }}
+  <div class="container">
+    <div class="row">
+      {{ range .items }}
+      <div class="col-lg-3 col-md-6 mb-4">
+        <div class="card landing-card h-100">
+          <div class="card-body">
+            {{ with .icon }}<i class="{{ . }} landing-card-icon" aria-hidden="true"></i>{{ end }}
+            <h3>{{ .title }}</h3>
+            <p>{{ .content | markdownify }}</p>
+          </div>
+        </div>
+      </div>
+      {{ end }}
+    </div>
+  </div>
+</section>
+{{ end }}
+<!-- /what you can automate -->
+
+<!-- examples -->
+{{ with .Params.examples }}
+<section class="landing-section" id="examples">
+  <div class="container">
+    {{ partial "landing/section-header.html" . }}
+    {{ with .items }}
+    <div class="row">
+      {{ range . }}
+      <div class="col-md-4 mb-4">{{ partial "landing/card.html" . }}</div>
+      {{ end }}
+    </div>
+    {{ end }}
+    {{ partial "landing/buttons.html" (dict "buttons" .buttons) }}
+  </div>
+</section>
+{{ end }}
+<!-- /examples -->
+
+{{ with .Content }}
+<section class="landing-section">
+  <div class="container">
+    <div class="content">{{ . }}</div>
+  </div>
+</section>
+{{ end }}
+
+<!-- call to action -->
+{{ with .Params.call_to_action }}
+<section class="landing-section bg-light">
+  <div class="container">
+    {{ partial "landing/section-header.html" . }}
+    {{ partial "landing/buttons.html" (dict "buttons" .buttons) }}
+  </div>
+</section>
+{{ end }}
+<!-- /call to action -->
+
+</div>
+{{ end }}

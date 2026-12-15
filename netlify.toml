@@ -5,4 +5,25 @@ command = "hugo --gc --minify"
 [build.environment]
 HUGO_VERSION = "0.147.8"
 
+# Previews are built with their own URL as baseURL. Otherwise the page's <base href> points
+# to https://opencloning.org/, and the preview loads images, videos and links from the live
+# site (so files that are new in the branch are missing). Netlify marks these deploys noindex.
+[context.deploy-preview]
+command = "hugo --gc --minify --baseURL $DEPLOY_PRIME_URL/"
 
+[context.branch-deploy]
+command = "hugo --gc --minify --baseURL $DEPLOY_PRIME_URL/"
+
+
+
+# The Getting Started page is now the "Get started" section of the home page.
+[[redirects]]
+from = "/getting-started"
+to = "/#getting-started"
+status = 301
+
+# The People page was removed.
+[[redirects]]
+from = "/people"
+to = "/"
+status = 301

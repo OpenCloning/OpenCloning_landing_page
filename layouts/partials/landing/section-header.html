@@ -1,0 +1,5 @@
+{{- /* Section title and intro. Context: a section map with title and content. */ -}}
+<h2{{ if not .content }} class="mb-4"{{ end }}>{{ .title | markdownify }}</h2>
+{{- with .content }}
+<p class="landing-sub">{{ . | markdownify }}</p>
+{{- end }}
