@@ -304,4 +304,23 @@ comparison:
         - { mark: "yes" }
         - { mark: "no" }
         - { mark: "no" }
+
+####################### FAQ #########################
+# Questions someone has before choosing OpenCloningDB. Technical questions (file formats,
+# citing, ...) belong in the docs. Each item is shown collapsed, and is also in the
+# FAQPage structured data (layouts/partials/structured-data.html). Answers are markdown.
+# Keep static/llms.txt in sync when changing them.
+faq:
+  enable: true
+  title: "Frequently asked questions"
+  items:
+    - question: "What is the difference between OpenCloning and OpenCloningDB?"
+      answer: "Both are free and open source. OpenCloning is the cloning app: you design strategies and save them as files, and you can use it right away in your browser, with no account. OpenCloningDB is the app plus a shared database for your team, where every sequence, primer and strain is stored with the step that made it, so the whole collection is connected and searchable. Because it is a database, it needs a server: you can host it yourself, or we can host it for you as a paid service."
+    - question: "What is the fastest way to get started with OpenCloningDB?"
+      answer: "Let us host it for you: we set it up, create your team's accounts and help you get going, and the first month is free. [Contact us](/contact) to start your free trial. OpenCloningDB is open source, so you are never locked in: you can always take your data and run your own instance."
+    - question: "Who owns the data, and where is it stored?"
+      answer: "Your data is always yours. The OpenCloning web app at app.opencloning.org does not store anything: your sequences live in your browser and in the files you save. When we host OpenCloningDB for you, how your data is stored and handled is set out in a hosting agreement, and you can take your data with you at any time. If you host it yourself, it stays on your own servers."
+    - question: "Can we import our existing collection?"
+      answer: "Yes. We can help you automate the migration of your sequences, primers and strains into OpenCloningDB, whether they are in scattered records, such as spreadsheets and files on people's drives, or in SnapGene or Benchling. [Contact us](/contact) to talk about your collection."
+  footer: "Another question? [Contact us](/contact)."
 ---

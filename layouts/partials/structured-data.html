@@ -53,4 +53,22 @@
   "publisher" (dict "@id" $orgID)
 }}
 
-<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" (slice $app $org $site) | jsonify | safeJS }}</script>
+{{- $graph := slice $app $org $site }}
+
+{{- /* FAQ section of the home page. Links are made absolute, as they are read out of the page. */}}
+{{- with .Params.faq }}
+{{- if and .enable .items }}
+{{- $questions := slice }}
+{{- range .items }}
+{{- $answer := $.RenderString (dict "display" "block") .answer | replaceRE `href="/` (printf `href="%s` site.BaseURL) }}
+{{- $questions = $questions | append (dict
+  "@type" "Question"
+  "name" .question
+  "acceptedAnswer" (dict "@type" "Answer" "text" $answer)
+) }}
+{{- end }}
+{{- $graph = $graph | append (dict "@type" "FAQPage" "@id" (printf "%s#faq" site.BaseURL) "mainEntity" $questions) }}
+{{- end }}
+{{- end }}
+
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" $graph | jsonify | safeJS }}</script>

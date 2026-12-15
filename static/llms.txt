@@ -58,6 +58,20 @@ Compared with Benchling and SnapGene, as described on https://opencloning.org/#c
 - Provenance is kept for every sequence, in the file or the database, in an open data model, and extends from sequences to strains.
 - Sequencing data can be linked to sequences in the database.
 
+## Frequently asked questions
+
+**What is the difference between OpenCloning and OpenCloningDB?**
+Both are free and open source. OpenCloning is the cloning app: you design strategies and save them as files, and you can use it right away in your browser, with no account. OpenCloningDB is the app plus a shared database for your team, where every sequence, primer and strain is stored with the step that made it, so the whole collection is connected and searchable. Because it is a database, it needs a server: you can host it yourself, or LabLore can host it for you as a paid service.
+
+**What is the fastest way to get started with OpenCloningDB?**
+Let LabLore host it for you: they set it up, create your team's accounts and help you get going, and the first month is free. [Contact LabLore](https://opencloning.org/contact/) to start your free trial. OpenCloningDB is open source, so you are never locked in: you can always take your data and run your own instance.
+
+**Who owns the data, and where is it stored?**
+Your data is always yours. The OpenCloning web app at app.opencloning.org does not store anything: your sequences live in your browser and in the files you save. When LabLore hosts OpenCloningDB for you, how your data is stored and handled is set out in a hosting agreement, and you can take your data with you at any time. If you host it yourself, it stays on your own servers.
+
+**Can we import our existing collection?**
+Yes. LabLore can help you automate the migration of your sequences, primers and strains into OpenCloningDB, whether they are in scattered records, such as spreadsheets and files on people's drives, or in SnapGene or Benchling. [Contact LabLore](https://opencloning.org/contact/) to talk about your collection.
+
 ## Optional
 
 - [Changelog](https://opencloning.org/changelog/)

@@ -881,6 +881,73 @@ $landing-muted: #5b6472;
     .mark-no { color: #7d4a4a; margin-right: 4px; }
     .mark-unk { color: #a9640a; font-weight: 700; margin-right: 4px; }
   }
+
+  // faq ----------------------------------------------------------------------
+  // Native <details>, so the answers are in the HTML even while collapsed.
+  .landing-faq {
+    max-width: 860px;
+    margin-bottom: 20px;
+  }
+
+  .faq-item {
+    border-bottom: 1px solid $landing-line;
+
+    &:first-child {
+      border-top: 1px solid $landing-line;
+    }
+
+    summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 0;
+      cursor: pointer;
+      list-style: none;
+
+      &::-webkit-details-marker {
+        display: none;
+      }
+
+      &::after {
+        content: "+";
+        flex-shrink: 0;
+        font-size: 26px;
+        line-height: 1;
+        color: $primary-color;
+        transition: transform .2s ease;
+      }
+
+      &:focus-visible {
+        outline: 2px solid $primary-color;
+        outline-offset: 2px;
+      }
+
+      h3 {
+        font-size: 18px;
+        margin: 0;
+      }
+    }
+
+    &[open] summary::after {
+      transform: rotate(45deg);
+    }
+  }
+
+  .faq-answer {
+    padding-bottom: 18px;
+    font-size: 16px;
+    color: $text-color;
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    a {
+      color: $primary-color;
+      font-weight: 600;
+    }
+  }
 }
 
 // site footer (layouts/partials/footer.html) ------------------------------

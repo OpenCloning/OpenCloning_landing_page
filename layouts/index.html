@@ -299,5 +299,26 @@
 {{ end }}
 <!-- /comparison -->
 
+<!-- faq -->
+{{ with .Params.faq }}
+{{ if and .enable .items }}
+<section class="landing-section" id="faq">
+  <div class="container">
+    {{ partial "landing/section-header.html" . }}
+    <div class="landing-faq">
+      {{ range .items }}
+      <details class="faq-item">
+        <summary><h3>{{ .question }}</h3></summary>
+        <div class="faq-answer">{{ $.RenderString (dict "display" "block") .answer }}</div>
+      </details>
+      {{ end }}
+    </div>
+    {{ with .footer }}<p class="landing-ways-footer">{{ . | markdownify }}</p>{{ end }}
+  </div>
+</section>
+{{ end }}
+{{ end }}
+<!-- /faq -->
+
 </div>
 {{ end }}
