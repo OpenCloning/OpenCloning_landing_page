@@ -203,8 +203,8 @@ textarea.form-control {
   border: 0;
   width: 90px;
   height: 90px;
-  // hidden on narrower screens so it does not cover the navigation links
-  @media (max-width: 1599px) {
+  // hidden when the navbar collapses (navbar-expand-xl), so it does not cover the menu toggler
+  @media (max-width: 1199px) {
     display: none;
   }
   
